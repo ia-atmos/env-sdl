@@ -40,6 +40,8 @@ no decision needed), **waits** (waits for another session), **told**
 | 23 | The mouse buttons as tags (`:left`, `:middle`, `:right`) | done (2026-11-26): the author chose #23a; the games told; acknowledged |
 | 24 | Excerpt, idiomatic: `await :mouse.button.dn [button=:right]` (`tst/mouse.atm`) | shown 2026-11-26, acknowledged |
 | 25 | Excerpt, bad: `us * (1000000 // 1s)` to print a clock in microseconds (`tst/time.atm:15`); a clock in a given unit is missing | shown 2026-11-26, acknowledged |
+| 26 | The prelude of `sdl.atm` is `:prelude.c` (lang `eb2c350` refuses a bare `:prelude`) | done (2026-12-01), reported by `snxkx` |
+| 27 | Split the prelude in `.h` (declarations, the door) and `.c` (definitions, `main`), for a program that imports `sdl.atm` | work, when a program imports it (all `include` it today) |
 
 ## A. Decisions waiting for the author
 

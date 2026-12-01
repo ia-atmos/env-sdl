@@ -326,7 +326,7 @@ The surface of an image has the format of its file until its first draw
 in the software path, which converts it to ARGB8888 (unless raw).
 
 ```
-```:prelude
+```:prelude.c
 static void tiles (AVal img, int n) {
     SDL_Texture* tex = sdl_tex(img);
     for (int i=0; i<n; i++) {

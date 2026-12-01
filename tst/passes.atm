@@ -2,7 +2,7 @@
 ;; them, rendering every frame with SDL_ATM_RENDER.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_RENDER=1
 
-```:prelude
+```:prelude.c
 static void passes_flush (int render) {
     printf("flush\t%d\n", render);
 }

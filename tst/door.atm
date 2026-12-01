@@ -3,7 +3,7 @@
 ;; whether the frame is rendered (only the frame 3 has a screenshot).
 ;; env: SDL_ATM_FRAMES=4:16 SDL_ATM_SHOT=3:out/door-3.png
 
-```:prelude
+```:prelude.c
 static void door_flush (int render) {
     printf("flush\t%d\t%d\n", SDL_FRAME, render);
     if (render) {

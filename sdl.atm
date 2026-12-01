@@ -54,7 +54,7 @@
 ;; The frames count from 1. A value `@file` gives the entries in a file,
 ;; separated by commas or new lines.
 
-```:prelude
+```:prelude.c
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
