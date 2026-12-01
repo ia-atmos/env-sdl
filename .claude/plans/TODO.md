@@ -45,6 +45,8 @@ no decision needed), **waits** (waits for another session), **told**
 | 28 | Step 1 of the author's plan for environments (`atmos-lang#158`): `env.atm` and `env.cfg`, taken by `--env`; `sdl.atm` a shim until step 3 | done (2026-12-01), `44d7abe` |
 | 29 | Excerpt, idiomatic: `env.cfg`, the needs of the build as a table of data | shown 2026-12-01 |
 | 30 | Excerpt, bad: `sdl.atm`, a file that only includes `env.atm`, to keep old programs working | shown 2026-12-01 |
+| 31 | Excerpt, idiomatic: Rocks takes its files as modules, `import "ts.atm"` (`exs/rocks/main.atm:52`) | shown 2026-12-01 |
+| 32 | Excerpt, bad: `` `:number ({ int w, h; sdl_size(&w, &h); w; })` `` to read one of two C results (`tst/res/drawmod.atm`) | shown 2026-12-01 |
 
 ## A. Decisions waiting for the author
 
