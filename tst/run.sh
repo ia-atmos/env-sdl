@@ -6,9 +6,10 @@
 # With no names, runs every tst/*.atm, and then every example
 # exs/*/main.atm, as the test with the name of its directory, and every
 # exs/d/test-x.atm, as the test `d.x` (a test of the example that
-# includes its main.atm). Requires `../atmos-sdl` (see the
-# Makefile at the root). Set ATMOS_ASAN=1 to run under the address
-# sanitizer.
+# includes its main.atm). Each program is built with the compiler of
+# `ATMOS` (a checkout of ia-atmos/lang, default `../../lang`) and the
+# environment of the root, `atmos --env=<root>/`. Set ATMOS_ASAN=1 to
+# run under the address sanitizer.
 #
 # A test is a program `tst/x.atm`. Its lines that start with `;; env:`
 # give the variables of the test mode:
@@ -31,10 +32,14 @@
 
 cd "$(dirname "$(realpath "$0")")" || exit 1
 
-if [ ! -x ../atmos-sdl ]; then
-    echo "tst/run.sh : ../atmos-sdl not found : run make ATMOS=/path/to/lang" >&2
+ROOT="$(dirname "$PWD")"
+ATMOS="${ATMOS:-$ROOT/../lang}"
+ATMOS="$(cd "$ATMOS" 2>/dev/null && pwd)"
+if [ ! -x "$ATMOS/atmos" ]; then
+    echo "tst/run.sh : compiler not found : set ATMOS=/path/to/lang" >&2
     exit 1
 fi
+export ATMOS ROOT
 
 mkdir -p out
 if [ ! -x out/pngcmp ] || [ ../tools/pngcmp.c -nt out/pngcmp ]; then
@@ -78,7 +83,7 @@ for t in "$@"; do
     (
         cd "$dir" &&
         eval "env $drivers $vars \
-            \"\$TST/../atmos-sdl\" $flags $src $args"
+            \"\$ATMOS/atmos\" --env=\"\$ROOT/\" $flags $src $args"
     ) > "out/$t.out" 2> "out/$t.err"
     code=$?
     if [ -n "$SDL_ATM_ACCEPT" ] && [ $code -eq 0 ]; then

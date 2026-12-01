@@ -3,7 +3,7 @@
 ;; Ported from https://github.com/atmos-lang/sdl-rocks (v0.5).
 ;;
 ;;      cd exs/rocks
-;;      ../../atmos-sdl main.atm [seed]
+;;      atmos --env=../../ main.atm [seed]
 ;;
 ;; The test of the repository (`tst/run.sh rocks`) runs it with no screen:
 ;; env: SDL_ATM_FRAMES=320:16

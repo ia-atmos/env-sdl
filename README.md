@@ -3,10 +3,11 @@
 An [SDL2][sdl] environment for [Atmos][atmos]: the window, the input, the
 images, the text, the sound, and the time, with a test mode with no screen.
 
-- [`sdl.atm`](sdl.atm): the environment, with its functions in the
-  table `sdl`.
+- [`env.atm`](env.atm): the environment, with its functions in the
+  table `sdl`, and [`env.cfg`](env.cfg): what its build needs.
 - [`doc/api.md`](doc/api.md): the reference.
-- `atmos-sdl`: the Atmos compiler dedicated to SDL, built by `make`.
+- [`sdl.atm`](sdl.atm): `include "env.atm"`, for the programs that still
+  include the environment.
 - [`tst/`](tst/): the tests (`make tests`).
 - [`exs/rocks/`](exs/rocks/): a spaceship shooter for 2 players.
 - [`doc/`](doc/): the documents of the design, and
@@ -21,15 +22,13 @@ images, the text, the sound, and the time, with a test mode with no screen.
 sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev
 git clone https://github.com/ia-atmos/lang
 make -C lang
-make ATMOS=lang             # builds ./atmos-sdl
 cd exs/rocks/
-../../atmos-sdl main.atm
+../../lang/atmos --env=../../ main.atm
 ```
 
-`atmos-sdl` is the Atmos compiler with `sdl.atm` included before every
-program and the SDL libraries linked: a program is only its own code.
-It keeps depending on the checkout of the compiler, on a C compiler, and on
-the SDL2 packages above.
+The compiler takes the environment from its directory (`--env=<dir>/`):
+its `env.atm` before the program, and the libraries that `env.cfg`
+names. A program is only its own code.
 
 ```
 sdl.window [title="Hello", width=320, height=240]
@@ -42,8 +41,8 @@ await :key.dn
 ```
 
 A game gets the environment as a checkout of this repository at a fixed
-commit, and starts with `include "sdl.atm"`, with the plain compiler and
-the libraries in `ATMOS_LDFLAGS` (see [`doc/api.md`](doc/api.md)).
+commit, and builds with `atmos --env=<checkout>/` (see
+[`doc/api.md`](doc/api.md)).
 
 # Tests
 

@@ -1,4 +1,5 @@
-;; A program that has the `include` still works with `atmos-sdl`.
+;; A program that still includes `sdl.atm` (the shim of `env.atm`) works
+;; with `--env`: the environment is only taken once.
 ;; env: SDL_ATM_FRAMES=2:16
 
 include "../sdl.atm"

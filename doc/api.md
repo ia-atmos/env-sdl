@@ -1,6 +1,6 @@
 # The SDL environment: reference
 
-`sdl.atm` connects an Atmos program to SDL2: the window, the input, the
+`env.atm` connects an Atmos program to SDL2: the window, the input, the
 images, the text, the sound, and the time, with a test mode with no
 screen. Its functions are in the table `sdl`; a program in C reaches it
 through a few functions of its prelude (the door in C).
@@ -17,24 +17,17 @@ through a few functions of its prelude (the door in C).
 
 ## Use
 
-A program includes the file, and is built with the libraries of SDL:
+A program is built with the compiler and the directory of the
+environment, which holds `env.atm` and `env.cfg` (the libraries of SDL,
+through `pkg-config`):
 
 ```
-include "sdl.atm"           ;; the path from the file of the program
-```
-
-```
-ATMOS_LDFLAGS="-lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer" atmos game.atm
+atmos --env=<env-sdl>/ game.atm
 ```
 
 A game gets the environment as a checkout of this repository at a fixed
-commit. In this repository, `make ATMOS=<lang>` also builds `atmos-sdl`,
-the compiler with `sdl.atm` included before every program, which the
-tests and the examples use:
-
-```
-atmos-sdl game.atm
-```
+commit. A program that still has `include "sdl.atm"` works too, until
+the programs move: `sdl.atm` only includes `env.atm`.
 
 The development files of SDL2, SDL2_image, SDL2_ttf, and SDL2_mixer are
 needed:

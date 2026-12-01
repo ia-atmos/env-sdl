@@ -21,7 +21,7 @@ sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer
 
 ```
 cd exs/rocks
-../../atmos-sdl main.atm
+atmos --env=../../ main.atm
 ```
 
 # Files
@@ -30,14 +30,14 @@ cd exs/rocks
 - `battle.atm`: a battle, with the pools of ships, shots, and meteors,
   and the collisions.
 - `ts.atm`: the tasks for ships, shots, and meteors.
-- `../../sdl.atm`: the SDL environment.
+- `../../env.atm`: the SDL environment.
 
 The images and sounds have their own authors: see `imgs/CREDITS` and
 `snds/CREDITS`.
 
 # Differences from the original
 
-- `include` instead of `require`, and functions of `sdl.atm` instead of
+- `include` instead of `require`, and functions of the environment instead of
   the methods of the Lua bindings: `sdl.part(tex, sx,sy,sw,sh, x,y)` for
   `REN::copy(tex, crop, rect)`.
 - The events have their own tags: `:key.dn [key='Return']` for
@@ -52,7 +52,7 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SDL_ATM_FRAMES=320:16 \
 SDL_ATM_KEYS="5:dn:Return,20:dn:Left Shift,21:up:Left Shift" \
 SDL_ATM_SHOT="100:/tmp/battle.png,310:/tmp/score.png" \
-../../atmos-sdl main.atm
+atmos --env=../../ main.atm
 ```
 
 It runs 320 frames of 16ms, starts a battle, shoots once from the left
