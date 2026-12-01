@@ -1,0 +1,22 @@
+;; A module (taken by `import`, compiled apart) whose C uses the door of
+;; the environment, from its `:prelude.h`: the renderer, the size, the
+;; texture of an image, and the frame.
+
+```:prelude.c
+static void drawmod_rect (int x, int y, int w, int h) {
+    SDL_SetRenderDrawColor(sdl_ren(), 0, 255, 0, 255);
+    SDL_Rect r = { x, y, w, h };
+    SDL_RenderFillRect(sdl_ren(), &r);
+}
+```
+
+func drawmod (img) {
+    `drawmod_rect(4, 0, 4, 2);`
+    `SDL_RenderCopy(sdl_ren(), sdl_tex($img), NULL, &(SDL_Rect){0,2,4,2});`
+    sdl.fill(0xFF0000FF, 0, 0, 4, 2)
+}
+
+func drawmod_info () {
+    val w = `:number ({ int w, h; sdl_size(&w, &h); w; })`
+    return w, `:number SDL_FRAME`
+}

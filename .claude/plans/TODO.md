@@ -41,7 +41,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 24 | Excerpt, idiomatic: `await :mouse.button.dn [button=:right]` (`tst/mouse.atm`) | shown 2026-11-26, acknowledged |
 | 25 | Excerpt, bad: `us * (1000000 // 1s)` to print a clock in microseconds (`tst/time.atm:15`); a clock in a given unit is missing | shown 2026-11-26, acknowledged |
 | 26 | The prelude of `sdl.atm` is `:prelude.c` (lang `eb2c350` refuses a bare `:prelude`) | done (2026-12-01), reported by `snxkx` |
-| 27 | Split the prelude in `.h` (declarations, the door) and `.c` (definitions, `main`), for a program that imports `sdl.atm` | work, when a program imports it (all `include` it today) |
+| 27 | Split the prelude in `.h` (the door, shared state) and `.c`, for modules | done (2026-12-01), asked by `atmos-lang` (step 2 of the plan, pilot env-sdl + Pingus) |
 | 28 | Step 1 of the author's plan for environments (`atmos-lang#158`): `env.atm` and `env.cfg`, taken by `--env`; `sdl.atm` a shim until step 3 | done (2026-12-01), `44d7abe` |
 | 29 | Excerpt, idiomatic: `env.cfg`, the needs of the build as a table of data | shown 2026-12-01 |
 | 30 | Excerpt, bad: `sdl.atm`, a file that only includes `env.atm`, to keep old programs working | shown 2026-12-01 |

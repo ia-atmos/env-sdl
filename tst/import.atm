@@ -1,0 +1,13 @@
+;; A program that imports a module whose C draws through the door of the
+;; environment (`tst/res/drawmod.atm`, a C unit of its own).
+;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/import-2.png
+
+import "res/drawmod.atm"
+
+sdl.window [title="import", width=8, height=4]
+pin img = sdl.image("res/quad.png")
+
+loop on :draw {
+    drawmod(img)
+    print(:info, drawmod_info())
+}

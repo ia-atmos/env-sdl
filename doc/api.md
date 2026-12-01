@@ -303,6 +303,12 @@ For the C of a program, which draws by itself or keeps pointers of SDL.
 The program keeps the values alive: a pointer taken from an image is
 valid while the image is.
 
+The door is declared in the `:prelude.h` of `env.atm`, so the C of any
+file sees it, also of a module taken by `import` (compiled apart): the
+headers of SDL, these functions, and `SDL_FRAME`, `SDL_TESTING`,
+`SDL_TEST`, `SDL_MX`, `SDL_MY`. The rest of the C of the environment is
+private to it.
+
 | | |
 |---|---|
 | `SDL_Window* sdl_win(void)` | the window, or `NULL` |
@@ -313,7 +319,8 @@ valid while the image is.
 | `SDL_Texture* sdl_tex(AVal img)` | the texture of an image (made at its first use), or `NULL` |
 | `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (raw) |
 | `void sdl_on_flush(void (*f)(int render))` | `f` runs at each frame, after the passes of drawing and before the screenshot and the present; `render` is 0 in a frame of the test mode that has no screenshot (unless `SDL_ATM_RENDER`) |
-| `int SDL_FRAME`, `int SDL_TESTING` | as `sdl.frame()` and `sdl.testing()` |
+| `int SDL_FRAME`, `int SDL_TESTING`, `int SDL_TEST` | as `sdl.frame()` and `sdl.testing()`, and under `--test` |
+| `int SDL_MX`, `int SDL_MY` | as `sdl.mouse()` |
 
 The surface of an image has the format of its file until its first draw
 in the software path, which converts it to ARGB8888 (unless raw).

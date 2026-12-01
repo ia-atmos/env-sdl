@@ -49,8 +49,8 @@ func write (s, pt) {
 val SEED = ...
 math.randomseed(tonumber(SEED) || os.time())
 
-include "ts.atm"        ;; task prototypes for Ship, Shot, Meteor
-include "battle.atm"    ;; actual battle gameplay
+import "ts.atm"        ;; task prototypes for Ship, Shot, Meteor
+import "battle.atm"    ;; actual battle gameplay
 
 ;; START HERE
 
