@@ -82,12 +82,12 @@ task Battle () {
                 ;; `watching`, also terminating the current battle.
                 ;;;
 
-                val ts = [] ++ ships ++ shots_l ++ shots_r ++ meteors
+                val objs = [] ++ ships ++ shots_l ++ shots_r ++ meteors
 
-                ;; check valid collisions within `ts` and emit 'collided'
+                ;; check valid collisions within `objs` and emit 'collided'
                 ;; (ignore ship 'R'/'r' shot, ship 'L'/'l' shot, 'M'/'M' meteors)
-                loop _,t1 in ts {
-                    loop _,t2 in ts {
+                loop _,t1 in objs {
+                    loop _,t2 in objs {
                         val no = (
                             (t1 == t2) ||
                             ((t1.pub.tag==:R) && (t2.pub.tag==:r)) ||
