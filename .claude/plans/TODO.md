@@ -48,6 +48,8 @@ no decision needed), **waits** (waits for another session), **told**
 | 31 | Excerpt, idiomatic: Rocks takes its files as modules, `import "ts.atm"` (`exs/rocks/main.atm:52`) | shown 2026-12-01, acknowledged |
 | 32 | Excerpt, bad: `` `:number ({ int w, h; sdl_size(&w, &h); w; })` `` to read one of two C results (`tst/res/drawmod.atm`) | shown 2026-12-01, acknowledged |
 | 33 | The closed module (`atmos-lang#169`, `#166`): `val x = import`, a module ends with its table; on branch `import-mod` over lang `import-mod`, `main` untouched until lang merges ; with the acceptance criteria (`atmos#56`): no Makefile, no shim, no `include`, `exs/rocks/main.cfg` | done on the branch (2026-12-02), waits: `atmos-lang` (its merge) |
+| 34 | Excerpt, idiomatic: `val ts = import "ts.atm"` and `spawn @ships ts.Ship(V.l, shots_l)` (`exs/rocks/battle.atm`) | shown 2026-12-02 |
+| 35 | Excerpt, bad: the export table that repeats every name, `[W=W, H=H, PP=PP, ...]` (`exs/rocks/base.atm`) | shown 2026-12-02 |
 
 ## A. Decisions waiting for the author
 
