@@ -18,7 +18,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 1 | E5: SNKRX over the environment | done (2026-11-21), acknowledged |
 | 2 | E6: Flare over the environment | done (2026-11-25): on its main (`sdl-flare` `8748120`, the author's `sdl-flare#11a`), pinned at `79940a9`, all identical |
 | 3 | E7: what was learned | done (2026-11-25): `doc/learned.md`, acknowledged |
-| 4 | `sdl.atm` over `atmos.env [step, quit, mode]` | work, not asked; no environment has moved to it yet |
+| 4 | `sdl.atm` over `atmos.env [step, quit, mode]` | closed (2026-12-02): replaced by the new protocol, #36 |
 | 5 | Screenshots with text depend on the version of FreeType | work |
 | 6 | `sdl.draw_ex`: flips, rotation, tint (Tux) | done (2026-11-20) |
 | 7 | Loop points of a music (Tux) | done (2026-11-20) |
@@ -50,6 +50,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 33 | The closed module (`atmos-lang#169`, `#166`): `val x = import`, a module ends with its table; on branch `import-mod` over lang `import-mod`, `main` untouched until lang merges ; with the acceptance criteria (`atmos#56`): no Makefile, no shim, no `include`, `exs/rocks/main.cfg` | done (2026-12-02): on main, over lang `8507724` (the merge of `import-mod`) |
 | 34 | Excerpt, idiomatic: `val ts = import "ts.atm"` and `spawn @ships ts.Ship(V.l, shots_l)` (`exs/rocks/battle.atm`) | shown 2026-12-02, acknowledged |
 | 35 | Excerpt, bad: the export table that repeats every name, `[W=W, H=H, PP=PP, ...]` (`exs/rocks/base.atm`) | shown 2026-12-02, acknowledged |
+| 36 | The protocol of environments (lang `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs`): now `env.atm` ends with `nil` (own C `main`); later (#18c) leave the C `main` for a table `[sleep, wake, step, finalize]` | `nil` done (2026-12-02); the table: work, at our turn of the include plan or if the author asks |
 
 ## A. Decisions waiting for the author
 
