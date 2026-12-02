@@ -21,7 +21,7 @@ sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer
 
 ```
 cd exs/rocks
-atmos --env=../../ main.atm
+atmos main
 ```
 
 # Files
@@ -61,7 +61,7 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SDL_ATM_FRAMES=320:16 \
 SDL_ATM_KEYS="5:dn:Return,20:dn:Left Shift,21:up:Left Shift" \
 SDL_ATM_SHOT="100:/tmp/battle.png,310:/tmp/score.png" \
-atmos --env=../../ main.atm
+atmos main
 ```
 
 It runs 320 frames of 16ms, starts a battle, shoots once from the left

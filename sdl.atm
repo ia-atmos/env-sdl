@@ -1,5 +1,0 @@
-;; The environment is env.atm: a program takes it with `atmos --env=<this
-;; directory>/`. This file is for the programs that still include it, and
-;; goes away when they move.
-
-include "env.atm"

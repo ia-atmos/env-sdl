@@ -17,17 +17,25 @@ through a few functions of its prelude (the door in C).
 
 ## Use
 
-A program is built with the compiler and the directory of the
-environment, which holds `env.atm` and `env.cfg` (the libraries of SDL,
-through `pkg-config`):
+A program names the directory of the environment, which holds `env.atm`
+and `env.cfg` (the libraries of SDL, through `pkg-config`), in the
+`.cfg` beside its main file, and is built and run with one call of the
+compiler:
 
 ```
-atmos --env=<env-sdl>/ game.atm
+;; game.cfg
+[
+    env = ["<env-sdl>/"],
+]
+```
+
+```
+atmos game
 ```
 
 A game gets the environment as a checkout of this repository at a fixed
-commit. A program that still has `include "sdl.atm"` works too, until
-the programs move: `sdl.atm` only includes `env.atm`.
+commit. The names of the environment (the table `sdl`) are seen by
+every file of the program, its modules too.
 
 The development files of SDL2, SDL2_image, SDL2_ttf, and SDL2_mixer are
 needed:
