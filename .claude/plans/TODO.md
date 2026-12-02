@@ -50,7 +50,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 33 | The closed module (`atmos-lang#169`, `#166`): `val x = import`, a module ends with its table; on branch `import-mod` over lang `import-mod`, `main` untouched until lang merges ; with the acceptance criteria (`atmos#56`): no Makefile, no shim, no `include`, `exs/rocks/main.cfg` | done (2026-12-02): on main, over lang `8507724` (the merge of `import-mod`) |
 | 34 | Excerpt, idiomatic: `val ts = import "ts.atm"` and `spawn @ships ts.Ship(V.l, shots_l)` (`exs/rocks/battle.atm`) | shown 2026-12-02, acknowledged |
 | 35 | Excerpt, bad: the export table that repeats every name, `[W=W, H=H, PP=PP, ...]` (`exs/rocks/base.atm`) | shown 2026-12-02, acknowledged |
-| 36 | The protocol of environments (lang `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs`): now `env.atm` ends with `nil` (own C `main`); later (#18c) leave the C `main` for a table `[sleep, wake, step, finalize]` | `nil` done (2026-12-02); the table: work, at our turn of the include plan or if the author asks |
+| 36 | The protocol of environments (lang `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs`): now `env.atm` ends with `nil` (own C `main`); later (#18c) leave the C `main` for a table `[sleep, wake, step, finalize]`; `sleep` may return the elapsed time (lang `e4d4103`, #19), a fixed step for the test mode | `nil` done (2026-12-02); the table: work, at our turn of the include plan or if the author asks |
 | 37 | The new command line (lang `a4c48e5`, atmos-cli#39a): no `ATMOS_*`, `--test`, `--debug=asan` (`tst/run.sh --asan`) | done (2026-12-02) |
 
 ## A. Decisions waiting for the author
