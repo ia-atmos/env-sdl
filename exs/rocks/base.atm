@@ -1,0 +1,32 @@
+;; What the files of Rocks share: the size of the window, two helpers, the
+;; font, and the sounds.
+
+val W, H = 640, 480
+
+;; percentages of the window as a position
+func PP (x, y) {
+    [ x = (W*x)//100, y = (H*y)//100 ]
+}
+
+;; the rectangles overlap
+func rect_vs_rect (r1, r2) {
+    (r1.x < r2.x+r2.w) && (r2.x < r1.x+r1.w) &&
+    (r1.y < r2.y+r2.h) && (r2.y < r1.y+r1.h)
+}
+
+pin FNT = sdl.font("tiny.ttf", H//15) --> assert
+
+pin SND = [
+    explosion = sdl.sound("snds/explosion.wav") --> assert,
+    meteor    = sdl.sound("snds/meteor.wav")    --> assert,
+    shot      = sdl.sound("snds/shot.wav")      --> assert,
+    start     = sdl.sound("snds/start.wav")     --> assert,
+]
+
+;; a white text centered at a position
+func write (s, pt) {
+    val _, h = sdl.text_size(FNT, s)
+    sdl.text(FNT, s, pt.x, pt.y - (h//2), 0xFFFFFFFF, :center)
+}
+
+[W=W, H=H, PP=PP, rect_vs_rect=rect_vs_rect, SND=SND, write=write]

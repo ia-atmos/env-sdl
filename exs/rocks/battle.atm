@@ -1,27 +1,32 @@
+;; A battle: the pools of ships, shots, and meteors, and the collisions.
+
+val base = import "base.atm"
+val ts   = import "ts.atm"     ;; tasks of ships, shots, meteors
+
 ;; Left/Right ship constant parameters
 
 val V = [
     l = [                           ;; left ship
         tag = :L,
-        pos = PP(10, 50),           ;; x,y initial position
+        pos = base.PP(10, 50),      ;; x,y initial position
         ctl = [                     ;; key controls
             move  = [ l='A', r='D', u='W', d='S'],
             frame = [ l=0, r=1, u=2, d=3 ],
             shot  = 'Left Shift',
         ],
-        lim = [ x1=0, x2=W/2 ],     ;; x limits (half of screen)
+        lim = [ x1=0, x2=base.W/2 ], ;; x limits (half of screen)
         shot = [ tag=:l, x=1 ],     ;; shot tag, x direction
         img = "imgs/ship-L.gif",    ;; ship image
     ],
     r = [
         tag = :R,
-        pos = PP(90, 50),
+        pos = base.PP(90, 50),
         ctl = [
             move = [ l='Left', r='Right', u='Up', d='Down' ],
             frame = [ l=1, r=0, u=2, d=3 ],
             shot = 'Right Shift',
         ],
-        lim = [ x1=W/2, x2=W ],
+        lim = [ x1=base.W/2, x2=base.W ],
         shot = [ tag=:r, x= -1 ],
         img = "imgs/ship-R.gif",    ;; ship image
     ],
@@ -47,8 +52,8 @@ task Battle () {
 
     ;; holds l/r ships
     pin ships = tasks(2)
-    spawn @ships Ship(V.l, shots_l)
-    spawn @ships Ship(V.r, shots_r)
+    spawn @ships ts.Ship(V.l, shots_l)
+    spawn @ships ts.Ship(V.r, shots_r)
 
     ;; `s` becomes the tag of a collided ship within ships
 
@@ -63,7 +68,7 @@ task Battle () {
             loop {
                 val dt = math.random(1000, 5000)
                 await (dt * 1ms)
-                spawn @meteors Meteor()
+                spawn @meteors ts.Meteor()
             }
         } with {
             loop on :clock { ;; COLLISIONS
@@ -91,7 +96,7 @@ task Battle () {
                             ((t1.pub.tag==:l) && (t2.pub.tag==:L)) ||
                             ((t1.pub.tag==:M) && (t2.pub.tag==:M))
                         )
-                        if (!no) && rect_vs_rect(t1.pub.rect, t2.pub.rect) {
+                        if (!no) && base.rect_vs_rect(t1.pub.rect, t2.pub.rect) {
                             emit @t1 :collided ;; will terminate t1
                             emit @t2 :collided ;; will terminate t2
                         }
@@ -101,7 +106,7 @@ task Battle () {
         }
     }
 
-    sdl.play(SND.explosion)
+    sdl.play(base.SND.explosion)
 
     ;;;
     ;; Returns the winner index to the main game loop:
@@ -113,3 +118,5 @@ task Battle () {
         :R => :L
     }
 }
+
+[Battle=Battle]

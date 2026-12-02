@@ -26,10 +26,19 @@ atmos --env=../../ main.atm
 
 # Files
 
-- `main.atm`: window, background, points, and the main loop.
+- `main.atm`: the program, which runs the game with the seed of its
+  argument.
+- `game.atm`: the game as a task: window, background, points, and the
+  main loop.
 - `battle.atm`: a battle, with the pools of ships, shots, and meteors,
   and the collisions.
 - `ts.atm`: the tasks for ships, shots, and meteors.
+- `base.atm`: what the others share: the size, two helpers, the font,
+  and the sounds.
+- `test-pause.atm`: a test of the pause, which also runs `game.atm`.
+
+Each file but `main.atm` is a module: `val ts = import "ts.atm"`, then
+`ts.Ship`.
 - `../../env.atm`: the SDL environment.
 
 The images and sounds have their own authors: see `imgs/CREDITS` and
@@ -37,7 +46,7 @@ The images and sounds have their own authors: see `imgs/CREDITS` and
 
 # Differences from the original
 
-- `include` instead of `require`, and functions of the environment instead of
+- `import` with the value of the module, as `require`, and functions of the environment instead of
   the methods of the Lua bindings: `sdl.part(tex, sx,sy,sw,sh, x,y)` for
   `REN::copy(tex, crop, rect)`.
 - The events have their own tags: `:key.dn [key='Return']` for
