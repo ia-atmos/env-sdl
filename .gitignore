@@ -1,3 +1,4 @@
 /atmos-sdl
 /tst/out/
 *.swp
+build/
