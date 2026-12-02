@@ -1,11 +1,10 @@
 ;; Under --test (`test` blocks), with no dummy drivers of SDL: the window
 ;; does not show, there is no audio, and `sdl.test` gives what a test
 ;; cannot emit. The test drives the program; the loop does not run.
-;; flags: -t
-;; (`-t` until the compiler has `--test`: atmos-cli#2, branch `cli`)
+;; flags: --test
 
 test {
-    sdl.window [title="minus-t", width=8, height=4]
+    sdl.window [title="under-test", width=8, height=4]
     print(:testing, sdl.testing())
 
     pin snd = sdl.sound("../exs/rocks/snds/shot.wav")
@@ -25,6 +24,6 @@ test {
     }
     sdl.test.clear()
     emit :draw
-    sdl.test.shot("out/minus-t-1.png")
+    sdl.test.shot("out/under-test-1.png")
     print(:ok)
 }

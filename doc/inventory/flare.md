@@ -13,6 +13,11 @@ by `grep` of `fl.<name>` and are split in **game** (`src/*.atm` and
 Classes: `P-common` (platform, plausibly of any game), `P-game`
 (platform, but shaped by this game), `G` (game logic).
 
+> The variables `ATMOS_*` (and `-o`, `-t`) named below are of the
+> compiler of that time: since lang `a4c48e5` they are gone, replaced
+> by the options `--emit`, `--test`, `--debug` and the `.cfg` beside
+> the program.
+
 ## 1. Files and build
 
 | File | Lines | Contents |

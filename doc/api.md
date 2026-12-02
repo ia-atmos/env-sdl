@@ -57,9 +57,8 @@ await :key.dn
 ```
 
 The environment works under the numeric options of the compiler
-(`ATMOS_FLOAT=32`, `ATMOS_INTEGER=32`, `ATMOS_CLOCK=ms`, formerly
-`ATMOS_REAL=float`, `ATMOS_INT=32`, `ATMOS_TIME=ms`; manual
-"Execution"): the clock passes in the unit of time of the build, with
+(`atm = [float=32, integer=32, clock=:ms]` in the `.cfg` of the
+program; manual "Execution"): the clock passes in the unit of time of the build, with
 the rest carried to the next frame, and `:frame` gives `us` in
 microseconds always. A program that turns a clock into seconds should
 divide by `1s` and not by a number (`val dt = us / 1s`).

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs the tests of the environment, with no screen and no sound.
 #
-#   tst/run.sh [name ...]
+#   tst/run.sh [--asan] [name ...]
 #
 # With no names, runs every tst/*.atm, and then every example
 # exs/*/main.atm, as the test with the name of its directory, and every
@@ -10,7 +10,7 @@
 # (a checkout of ia-atmos/lang, default `../../lang`): an example as
 # `atmos main.atm`, which takes the environment from its `main.cfg`; a
 # test of `tst/` with the environment of the root, `atmos --env=<root>/`.
-# Set ATMOS_ASAN=1 to run under the address sanitizer.
+# With --asan, runs under the address sanitizer (`atmos --debug=asan`).
 #
 # A test is a program `tst/x.atm`. Its lines that start with `;; env:`
 # give the variables of the test mode:
@@ -18,9 +18,8 @@
 #   ;; env: SDL_ATM_FRAMES=10:16 SDL_ATM_KEYS="2:dn:Left Shift"
 #
 # and a line that starts with `;; args:` gives the arguments of the
-# program, and `;; flags:` the options of the compiler (as `--test`, or
-# `-t` of a compiler before its long options). They are read by the
-# shell. With either, the test runs with no dummy drivers
+# program, and `;; flags:` the options of the compiler (as `--test`).
+# They are read by the shell. With either, the test runs with no dummy drivers
 # of SDL: the environment must open no window that shows and no audio.
 #
 # The program runs in its own directory.
@@ -47,8 +46,13 @@ if [ ! -x out/pngcmp ] || [ ../tools/pngcmp.c -nt out/pngcmp ]; then
     ${CC:-cc} -O1 ../tools/pngcmp.c -lSDL2 -lSDL2_image -o out/pngcmp || exit 1
 fi
 
-# ATMOS_ASAN=1: ignores the leaks of the libraries under SDL
-if [ -n "$ATMOS_ASAN" ] && [ -z "$LSAN_OPTIONS" ]; then
+# --asan: ignores the leaks of the libraries under SDL
+debug=""
+if [ "$1" = "--asan" ]; then
+    debug="--debug=asan"
+    shift
+fi
+if [ -n "$debug" ] && [ -z "$LSAN_OPTIONS" ]; then
     export LSAN_OPTIONS="suppressions=$PWD/lsan.supp:print_suppressions=0"
 fi
 
@@ -81,12 +85,12 @@ for t in "$@"; do
     flags=$(sed -n 's/^;; flags: *//p' "$dir/$src" | tr '\n' ' ')
     drivers="SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy"
     case " $flags " in
-        *" -t "*|*" --test "*) drivers="-u SDL_VIDEODRIVER -u SDL_AUDIODRIVER" ;;
+        *" --test "*) drivers="-u SDL_VIDEODRIVER -u SDL_AUDIODRIVER" ;;
     esac
     (
         cd "$dir" &&
         eval "env $drivers $vars \
-            \"\$ATMOS/atmos\" $env $flags $src $args"
+            \"\$ATMOS/atmos\" $debug $env $flags $src $args"
     ) > "out/$t.out" 2> "out/$t.err"
     code=$?
     if [ -n "$SDL_ATM_ACCEPT" ] && [ $code -eq 0 ]; then

@@ -31,7 +31,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 14 | `sdl.atm` under the numeric options of the compiler | done (2026-11-20) |
 | 15 | The rename of the numeric options (`A_CLOCK_US`, `ATMOS_FLOAT/INTEGER/CLOCK`) | done (2026-11-20), works before and after the merge of `float` |
 | 16 | `sdl.window [clear=false]`, asked by SNKRX | done (2026-11-21) |
-| 17 | The test flag is `--test`: switch `tst/minus-t.atm` from `-t` when the compiler has it | waits: `atmos-cli` (its #2, branch `cli`) |
+| 17 | The test flag is `--test`: switch `tst/minus-t.atm` from `-t` when the compiler has it | done (2026-12-02), in #37: `tst/under-test.atm` |
 | 18 | The kinds of native values are `char[]`, not string literals (broke under LTO) | done (2026-11-25), a defect fix under #95 |
 | 19 | From Flare: `sdl_sfc` converts in the software path; the mouse scaled by SDL (`SDL_RenderSetLogicalSize`) there too | done (2026-11-25) |
 | 20 | From Flare: fonts with a TTF style, Solid or Blended (it keeps them in C) | work, if asked |
@@ -51,6 +51,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 34 | Excerpt, idiomatic: `val ts = import "ts.atm"` and `spawn @ships ts.Ship(V.l, shots_l)` (`exs/rocks/battle.atm`) | shown 2026-12-02, acknowledged |
 | 35 | Excerpt, bad: the export table that repeats every name, `[W=W, H=H, PP=PP, ...]` (`exs/rocks/base.atm`) | shown 2026-12-02, acknowledged |
 | 36 | The protocol of environments (lang `faefe2d`, `9b93163`, `4b3d349`; `atmos-envs`): now `env.atm` ends with `nil` (own C `main`); later (#18c) leave the C `main` for a table `[sleep, wake, step, finalize]` | `nil` done (2026-12-02); the table: work, at our turn of the include plan or if the author asks |
+| 37 | The new command line (lang `a4c48e5`, atmos-cli#39a): no `ATMOS_*`, `--test`, `--debug=asan` (`tst/run.sh --asan`) | done (2026-12-02) |
 
 ## A. Decisions waiting for the author
 

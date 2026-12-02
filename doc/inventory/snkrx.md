@@ -15,6 +15,11 @@ the comments (`;;` to the end of the line). Three counts are given:
 **game** (`main.atm` and `src/*.atm`, 9987 lines), **eng** (the other
 files of `eng/`), and **tst** (`tst/**/*.atm`).
 
+> The variables `ATMOS_*` (and `-o`, `-t`) named below are of the
+> compiler of that time: since lang `a4c48e5` they are gone, replaced
+> by the options `--emit`, `--test`, `--debug` and the `.cfg` beside
+> the program.
+
 ## 1. Files, inclusion, and build
 
 | File | Lines | What |

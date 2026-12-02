@@ -227,7 +227,8 @@ by pixel.
    brings it with `include "sdl.atm"`, with the plain compiler and
    the libraries in `ATMOS_LDFLAGS`. It does not need `atmos-sdl`,
    which stays as the compiler of the examples and of the tests of
-   this repository. (Later replaced by the author's plan for
+   this repository. (The variables of the compiler, as
+   `ATMOS_LDFLAGS`, are gone since lang `a4c48e5`. Later replaced by the author's plan for
    environments, `atmos-lang#158`: `env.atm` and `env.cfg`, named in
    the `.cfg` of the program; no `include`, no `atmos-sdl`.)
 6. The names of the prelude keep the prefix `sdl_` (8).

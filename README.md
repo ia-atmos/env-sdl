@@ -48,7 +48,7 @@ commit, names it in the `.cfg` of its main file, and builds with
 
 ```
 tst/run.sh [name ...]               # ATMOS=/path/to/lang, default ../lang
-ATMOS_ASAN=1 tst/run.sh             # with the address sanitizer
+tst/run.sh --asan                   # with the address sanitizer
 ```
 
 The tests run with no screen (`SDL_VIDEODRIVER=dummy`), with a fixed

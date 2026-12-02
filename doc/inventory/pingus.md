@@ -16,6 +16,11 @@ game. `lib:N` is `lang/lib/sdl.atm`. Call-site counts come from
 outside `engine/sdl.atm` itself (so they include `engine/engine.atm`,
 `game/`, `screens/`, `main.atm`, `tst/`, `tools/`).
 
+> The variables `ATMOS_*` (and `-o`, `-t`) named below are of the
+> compiler of that time: since lang `a4c48e5` they are gone, replaced
+> by the options `--emit`, `--test`, `--debug` and the `.cfg` beside
+> the program.
+
 ## 1. Files, include, build
 
 | File                | Lines | Content |

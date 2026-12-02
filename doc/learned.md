@@ -71,7 +71,7 @@ here, with a test, not in the game:
 | SNKRX | `:frame [n, us]` in microseconds; `fixed=true`; `:frame` before the clock; `passes`; `sdl_on_flush`; `SDL_ATM_RENDER`; `clear=false` |
 | Flare | `code` in the key events; `sdl.image(path, raw)`; `sdl_sfc` converted; the mouse scaled in the software path |
 | Tux (before its move) | `sdl.draw_ex`; a music that loops between two points |
-| The compiler | the numeric options (`ATMOS_CLOCK=ms`); `--test` (`-t`) with no window; the kinds of native values as `char[]` (LTO) |
+| The compiler | the numeric options (a clock in ms); `--test` with no window; the kinds of native values as `char[]` (LTO) |
 
 ## What it costs
 
