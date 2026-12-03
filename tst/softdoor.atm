@@ -8,8 +8,8 @@
 sdl.window [title="softdoor", width=16, height=8, logical=[8,4], software=true]
 
 pin img = sdl.image("res/quad.png")
-pin raw = sdl.image("res/quad.png", true)
+pin kept = sdl.image("res/quad.png", true)
 print(:argb, `:boolean sdl_sfc($img)->format->format == SDL_PIXELFORMAT_ARGB8888`)
-print(:raw, `:boolean sdl_sfc($raw)->format->format == SDL_PIXELFORMAT_ARGB8888`)
+print(:raw, `:boolean sdl_sfc($kept)->format->format == SDL_PIXELFORMAT_ARGB8888`)
 
 print(:logical, `:number ({ int w, h; SDL_RenderGetLogicalSize(sdl_ren(), &w, &h); w; })`, `:number ({ int w, h; SDL_RenderGetLogicalSize(sdl_ren(), &w, &h); h; })`)

@@ -5,11 +5,11 @@
 sdl.window [title="raw", width=4, height=2, software=true]
 
 pin cvt = sdl.image("res/alpha.png")
-pin raw = sdl.image("res/alpha.png", true)
-print(sdl.size(cvt), sdl.size(raw))
+pin kept = sdl.image("res/alpha.png", true)
+print(sdl.size(cvt), sdl.size(kept))
 
 loop on :draw {
     sdl.fill(0x2040A0FF, 0, 0, 4, 2)
     sdl.draw(cvt, 0, 0)
-    sdl.draw(raw, 0, 1)
+    sdl.draw(kept, 0, 1)
 }

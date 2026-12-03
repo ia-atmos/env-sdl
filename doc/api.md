@@ -167,7 +167,7 @@ test mode, the window keeps its size.
 
 | Function | |
 |---|---|
-| `sdl.image(path [,raw])` | an image from a file, or `nil` |
+| `sdl.image(path [,keep])` | an image from a file, or `nil` |
 | `sdl.size(img)` | its width and its height (0, 0 if not an image) |
 | `sdl.draw(img, x, y)` | the whole image at a position |
 | `sdl.part(img, sx,sy,sw,sh, x,y [,alpha])` | a part of an image at a position, with an alpha from 0 to 255 (default 255) |
@@ -179,7 +179,7 @@ test mode, the window keeps its size.
 
 An image keeps the pixels of its file in a surface. With the renderer,
 a texture is made from it at its first draw. In the software path, it
-is converted to ARGB8888 at its first draw, unless `raw` keeps the
+is converted to ARGB8888 at its first draw, unless `keep` keeps the
 format of the file: a blit with alpha gives other pixels in each
 format.
 
