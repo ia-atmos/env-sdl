@@ -103,7 +103,7 @@ The events:
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- `key` is the name of the key (`'A'`, `'Return'`, `'Left Shift'`), and
+- `key` is the name of the key (`"A"`, `"Return"`, `"Left Shift"`), and
   `code` the name of its scancode: the key at that place of a US
   keyboard. They differ on other layouts.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
@@ -132,7 +132,7 @@ sdl.window [title=, width=, height=, logical=[w,h], fps=, fixed=,
 
 Opens the window. With no window, there is no `:draw`.
 
-- `title`, `width`, `height`: default `'Atmos'`, 640, 480.
+- `title`, `width`, `height`: default `"Atmos"`, 640, 480.
 - `logical`: the size that the program draws in, scaled to the window.
 - `fps`: the cap of frames per second, less the time spent in the frame
   (default 60; 0, no cap: frames as fast as they go). The time of a
@@ -234,7 +234,7 @@ whose file exists is a value that plays nothing.
 ```
 sdl.clock(0)                ;; pauses what awaits the clock
 loop e on :frame {          ;; and goes on with the frames
-    if sdl.key('Left') {
+    if sdl.key("Left") {
         set x = x - 1
     }
 }

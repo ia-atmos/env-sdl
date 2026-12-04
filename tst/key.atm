@@ -4,5 +4,5 @@
 sdl.window [title="key", width=20, height=20]
 
 loop e on :frame {
-    print(e.n, sdl.key('A'), sdl.key('Left Shift'), sdl.key('LShift'), sdl.key('Nothing'), sdl.key(nil))
+    print(e.n, sdl.key("A"), sdl.key("Left Shift"), sdl.key("LShift"), sdl.key("Nothing"), sdl.key(nil))
 }

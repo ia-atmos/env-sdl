@@ -19,6 +19,6 @@ spawn {
         print(frame, :up, e.key, e.code)
     }
 }
-await :key.dn [key='Left']
+await :key.dn [key="Left"]
 print(frame, :left)
 await false
