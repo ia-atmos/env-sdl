@@ -1,0 +1,17 @@
+false	invalid title : expected bytes : got :t
+false	invalid pass : expected tag : got bytes
+false	invalid key : expected tag : got number
+false	invalid key : unknown key : :Abc
+false	invalid key : expected tag : got nil
+false	invalid key : expected tag : got number
+false	invalid path : expected bytes : got :x
+false	invalid path : expected bytes : got nil
+false	invalid path : expected bytes : got number
+false	invalid path : expected bytes : got :m
+false	invalid path : expected bytes : got nil
+false	invalid text : expected bytes : got number
+false	invalid text : expected bytes : got :t
+false	invalid align : expected :left, :center, or :right : got :middle
+false	invalid flip : expected :h, :v, or :hv : got :x
+false	invalid blend : expected :blend, :add, :mod, or :none : got number
+:ok	false	false

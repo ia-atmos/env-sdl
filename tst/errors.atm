@@ -1,0 +1,27 @@
+;; A name or a text of the wrong type, or a name that the environment
+;; does not know, is an error at the call, never a silent default.
+;; env: SDL_ATM_FRAMES=1:16
+
+func try (f) {
+    print(catch true { f() })
+}
+
+try(\{ sdl.window [title=:t] })
+try(\{ sdl.window [passes=[:draw, "x"]] })
+sdl.window [title="errors", width=8, height=4]
+
+try(\{ sdl.key('A') })               ;; 'A' is the integer 65
+try(\{ sdl.key(:Abc) })
+try(\{ sdl.key(nil) })
+try(\{ sdl.test.key(65, true) })
+try(\{ sdl.image(:x) })
+try(\{ sdl.font(nil, 8) })
+try(\{ sdl.sound(1) })
+try(\{ sdl.music(:m) })
+try(\{ sdl.test.shot(nil) })
+try(\{ sdl.text(nil, 10, 0, 0, 0xFFFFFFFF) })
+try(\{ sdl.text_size(nil, :t) })
+try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF, :middle) })
+try(\{ sdl.draw_ex(nil, 0,0,1,1, 0,0,1,1, 0, :x) })
+try(\{ sdl.draw_ex(nil, 0,0,1,1, 0,0,1,1, 0, nil, nil, 2) })
+print(:ok, sdl.key(:A), sdl.key("A"))

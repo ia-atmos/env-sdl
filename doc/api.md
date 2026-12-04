@@ -72,7 +72,17 @@ pin SND = [ shot = sdl.sound("shot.wav") ]
 ```
 
 A function that fails returns `nil` (a missing file), or does nothing
-(a value that is not an image). Colors are numbers `0xRRGGBBAA`.
+(a value that is not an image). A name or a text of the wrong type, or
+a name that the environment does not know, is an error at the call:
+a path, a text, or a title that is not a string (`bytes`), a key that
+is not a tag (or a string) or that SDL does not know, a pass that is
+not a tag, and a value of `align`, `flip`, or `blend` that is not one
+of its tags (`nil` takes the default):
+
+```
+sdl.key('A')    ;; invalid key : expected tag : got number
+sdl.key(:Abc)   ;; invalid key : unknown key : :Abc
+``` Colors are numbers `0xRRGGBBAA`.
 Positions and sizes are numbers, truncated to integers.
 
 ## The frame and the events
