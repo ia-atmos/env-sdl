@@ -54,6 +54,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 37 | The new command line (lang `a4c48e5`, atmos-cli#39a): no `ATMOS_*`, `--test`, `--debug=asan` (`tst/run.sh --asan`) | done (2026-12-02) |
 | 38 | Branch `lang-next` (over lang `lang-next`, asked by `snxkx`, the author's #99): its patch (tags in the C door, quotes, `xto.*`), traces with colons, and the names of keys as tags (the author, 2026-12-04) | done on the branch (2026-12-04), `main` untouched until lang merges `lang-next` |
 | 39 | Errors at the border, not silent defaults (`atmos` #104a, the author): keys, paths, texts, title, passes, `align`/`flip`/`blend` | done on the branch `lang-next` (2026-12-04), `fad71dc` |
+| 40 | Texts read checked (`$x:text`, `a_bytes_c`): a slice or dead bytes is an error (`atmos` #115a/#120a, the author) | done on the branch `lang-next` (2026-12-04), `9affe8f` |
 
 ## A. Decisions waiting for the author
 
