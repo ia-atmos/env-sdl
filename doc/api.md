@@ -82,7 +82,12 @@ of its tags (`nil` takes the default):
 ```
 sdl.key('A')    ;; invalid key : expected tag : got number
 sdl.key(:Abc)   ;; invalid key : unknown key : :Abc
-``` Colors are numbers `0xRRGGBBAA`.
+```
+
+A slice of bytes (`s@(1, +)`) or dead bytes have no text for C: as a
+name, a path, a text, or a title, they are an error of the runtime
+(`invalid text : expected bytes : got slice.bytes`); a copy
+(`s@(1, +) ++ ""`) is bytes. Colors are numbers `0xRRGGBBAA`.
 Positions and sizes are numbers, truncated to integers.
 
 ## The frame and the events
