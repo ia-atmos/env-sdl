@@ -1,7 +1,7 @@
 :frame	1	20000
 :clock	20000
 :draw
-:key	A
+:key	:A
 :frame	2	20000
 :clock	20000
 :draw

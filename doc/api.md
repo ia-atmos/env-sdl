@@ -103,8 +103,9 @@ The events:
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- `key` is the name of the key (`"A"`, `"Return"`, `"Left Shift"`), and
-  `code` the name of its scancode: the key at that place of a US
+- `key` is the name of the key as a tag, the name of SDL as it is
+  (`:A`, `:Return`, `:"Left Shift"`), and `code` the name of its
+  scancode, a tag too: the key at that place of a US
   keyboard. They differ on other layouts.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
   button.
@@ -225,7 +226,7 @@ whose file exists is a value that plays nothing.
 
 | Function | |
 |---|---|
-| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode |
+| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode (a tag, as in the events, or a string) |
 | `sdl.mouse()` | the last position of the mouse |
 | `sdl.clock(f)` | the clock of Atmos goes `f` times as fast as the frames (default 1; 0 stops it), carrying the remainder to the next frame; the time of `:frame` is not affected |
 | `sdl.frame()` | the number of the current frame, from 1 |
@@ -234,7 +235,7 @@ whose file exists is a value that plays nothing.
 ```
 sdl.clock(0)                ;; pauses what awaits the clock
 loop e on :frame {          ;; and goes on with the frames
-    if sdl.key("Left") {
+    if sdl.key(:Left) {
         set x = x - 1
     }
 }
