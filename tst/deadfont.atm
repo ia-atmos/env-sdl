@@ -1,0 +1,27 @@
+;; A font whose block ended is dead: its text draws nothing and measures
+;; 0, 0, as an image that is not alive, and never reaches SDL_ttf.
+;; env: SDL_ATM_FRAMES=1:16
+
+sdl.window [title="deadfont", width=8, height=4]
+
+task T () {
+    set pub = sdl.font("res/tiny.ttf", 8)
+    await false
+}
+pin g = []
+spawn {
+    await :start
+    val f = g.t.pub
+    print(:live, sdl.text_size(f, "ab") > 0)
+    await :go
+    print(:dead, f ?? :dead)
+    print(:size, sdl.text_size(f, "ab"))
+    sdl.text(f, "ab", 0, 0, 0xFFFFFFFF)
+    print(:ok)
+}
+do {
+    pin t = spawn T()
+    set :out g.t = t
+    emit :start
+}
+emit :go

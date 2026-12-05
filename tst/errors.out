@@ -1,5 +1,6 @@
 false	invalid title : expected bytes : got :t
 false	invalid pass : expected tag : got "x"
+false	invalid window : already open
 false	invalid key : expected tag : got number
 false	invalid key : unknown key : :Abc
 false	invalid key : expected tag : got nil

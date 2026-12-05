@@ -338,15 +338,15 @@ private to it.
 | `SDL_Renderer* sdl_ren(void)` | the renderer, or `NULL` |
 | `SDL_Surface* sdl_scr(void)` | the screen surface in the software path, or `NULL` |
 | `void sdl_size(int* w, int* h)` | the size the program draws in |
-| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless raw) |
+| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless kept, `sdl.image(path, true)`) |
 | `SDL_Texture* sdl_tex(AVal img)` | the texture of an image (made at its first use), or `NULL` |
-| `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (raw) |
+| `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (kept: in its own format) |
 | `void sdl_on_flush(void (*f)(int render))` | `f` runs at each frame, after the passes of drawing and before the screenshot and the present; `render` is 0 in a frame of the test mode that has no screenshot (unless `SDL_ATM_RENDER`) |
 | `int SDL_FRAME`, `int SDL_TESTING`, `int SDL_TEST` | as `sdl.frame()` and `sdl.testing()`, and under `--test` |
 | `int SDL_MX`, `int SDL_MY` | as `sdl.mouse()` |
 
 The surface of an image has the format of its file until its first draw
-in the software path, which converts it to ARGB8888 (unless raw).
+in the software path, which converts it to ARGB8888 (unless kept).
 
 ```
 ```:prelude.c

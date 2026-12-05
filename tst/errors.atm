@@ -9,6 +9,7 @@ func try (f) {
 try(\{ sdl.window [title=:t] })
 try(\{ sdl.window [passes=[:draw, "x"]] })
 sdl.window [title="errors", width=8, height=4]
+try(\{ sdl.window [title="again"] })
 
 try(\{ sdl.key('A') })               ;; 'A' is the integer 65
 try(\{ sdl.key(:Abc) })

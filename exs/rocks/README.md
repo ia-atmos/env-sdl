@@ -49,7 +49,7 @@ The images and sounds have their own authors: see `imgs/CREDITS` and
 - `import` with the value of the module, as `require`, and functions of the environment instead of
   the methods of the Lua bindings: `sdl.part(tex, sx,sy,sw,sh, x,y)` for
   `REN::copy(tex, crop, rect)`.
-- The events have their own tags: `:key.dn [key='Return']` for
+- The events have their own tags: `:key.dn [key=:Return]` for
   `:sdl [type=SDL.event.KeyDown, name='Return']`.
 - Textures are pinned to their tasks, which releases them when the task
   ends.

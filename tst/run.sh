@@ -7,7 +7,7 @@
 # exs/*/main.atm, as the test with the name of its directory, and every
 # exs/d/test-x.atm, as the test `d.x` (a test of the example that
 # imports its game). Each program is built with the compiler of `ATMOS`
-# (a checkout of ia-atmos/lang, default `../../lang`): an example as
+# (a checkout of ia-atmos/lang, default `../lang`, beside this repository): an example as
 # `atmos main.atm`, which takes the environment from its `main.cfg`; a
 # test of `tst/` with the environment of the root, `atmos --env=<root>/`.
 # With --asan, runs under the address sanitizer (`atmos --debug=asan`).
