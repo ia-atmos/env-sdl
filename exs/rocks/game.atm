@@ -1,6 +1,7 @@
 ;; The "Rocks!" game, as a module: the task `Game`, which `main.atm` runs.
 ;; The window, the background, the points, and the main loop.
 
+import math, os, to
 val base   = import "base.atm"    ;; size, helpers, font, sounds
 val battle = import "battle.atm"  ;; actual battle gameplay
 
@@ -14,7 +15,7 @@ task Game (seed) {
         width  = W,
         height = H,
     ]
-    math.randomseed(xto.number(seed) || os.time())
+    math.randomseed(to.number(seed) || os.time())
 
     spawn {    ;; BACKGROUND
         ;;;
@@ -41,8 +42,8 @@ task Game (seed) {
         val l = base.PP(10, 90)
         val r = base.PP(90, 90)
         loop on :draw {
-            base.write(xto.string(points.L), l)
-            base.write(xto.string(points.R), r)
+            base.write(to.string(points.L), l)
+            base.write(to.string(points.R), r)
         }
     }
 

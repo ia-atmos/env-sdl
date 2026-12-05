@@ -3,6 +3,8 @@
 ;; empty text (lang `$x:text`, a_bytes_c).
 ;; env: SDL_ATM_FRAMES=1:16
 
+import data
+
 func try (f) {
     print(catch true { f() })
 }
@@ -28,7 +30,7 @@ val h = "xLeft"
 val sl = h@(1, +)
 print(:slice, type(sl))
 all(sl)
-print(:copy, sdl.key(sl ++ ""))
+print(:copy, sdl.key(data.copy(sl)))
 
 task T () {
     set pub = "Left" ++ ""
