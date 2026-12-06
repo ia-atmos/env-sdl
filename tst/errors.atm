@@ -7,8 +7,13 @@ func try (f) {
 }
 
 try(\{ sdl.window [title=:t] })
+try(\{ sdl.window [width="x"] })
+try(\{ sdl.window [logical=[8]] })
+try(\{ sdl.window [passes=[:a,:b,:c,:d,:e,:f,:g,:h]] })
 try(\{ sdl.window [passes=[:draw, "x"]] })
-sdl.window [title="errors", width=8, height=4]
+sdl.window [title="errors", width=8, height=4, widht=320]   ;; an unknown field: not an error
+pin fnt = sdl.font("res/tiny.ttf", 8)
+pin img = sdl.image("res/quad.png")
 try(\{ sdl.window [title="again"] })
 
 try(\{ sdl.key('A') })               ;; 'A' is the integer 65
@@ -20,9 +25,26 @@ try(\{ sdl.font(nil, 8) })
 try(\{ sdl.sound(1) })
 try(\{ sdl.music(:m) })
 try(\{ sdl.test.shot(nil) })
-try(\{ sdl.text(nil, 10, 0, 0, 0xFFFFFFFF) })
-try(\{ sdl.text_size(nil, :t) })
-try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF, :middle) })
-try(\{ sdl.draw_ex(nil, 0,0,1,1, 0,0,1,1, 0, :x) })
-try(\{ sdl.draw_ex(nil, 0,0,1,1, 0,0,1,1, 0, nil, nil, 2) })
+try(\{ sdl.text(fnt, 10, 0, 0, 0xFFFFFFFF) })
+try(\{ sdl.text_size(fnt, :t) })
+try(\{ sdl.text(fnt, "t", 0, 0, 0xFFFFFFFF, :middle) })
+try(\{ sdl.draw_ex(img, 0,0,1,1, 0,0,1,1, 0, :x) })
+try(\{ sdl.draw_ex(img, 0,0,1,1, 0,0,1,1, 0, nil, nil, 2) })
+;; numbers: required, of the right type (nil takes a default only where
+;; there is one); natives: of the right kind, and alive
+try(\{ sdl.draw(img, nil, 0) })
+try(\{ sdl.fill("red", 0, 0, 1, 1) })
+try(\{ sdl.part(img, 0,0,1,1, 0,0, :half) })
+try(\{ sdl.font("res/tiny.ttf") })
+try(\{ sdl.volume(nil, 1) })
+try(\{ sdl.display(false, nil, 4, false, true) })
+try(\{ sdl.clock("x") })
+try(\{ sdl.test.mouse(nil, 1) })
+try(\{ sdl.draw(nil, 0, 0) })
+try(\{ sdl.draw(fnt, 0, 0) })
+try(\{ sdl.size(:img) })
+try(\{ sdl.play(img) })
+try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF) })
+sdl.part(img, 0,0,1,1, 0,0)             ;; alpha: nil is 255
+sdl.draw_ex(img, 0,0,1,1, 0,0,1,1)      ;; angle, flip, rgba, blend: nil
 print(:ok, sdl.key(:A), sdl.key("A"))

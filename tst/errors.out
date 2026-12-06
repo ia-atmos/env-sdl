@@ -1,4 +1,7 @@
 false	invalid title : expected bytes : got :t
+false	invalid width : expected number : got "x"
+false	invalid logical : expected [w, h] of numbers : got table
+false	invalid passes : expected at most 7 : got more
 false	invalid pass : expected tag : got "x"
 false	invalid window : already open
 false	invalid key : expected tag : got number
@@ -15,4 +18,17 @@ false	invalid text : expected bytes : got :t
 false	invalid align : expected :left, :center, or :right : got :middle
 false	invalid flip : expected :h, :v, or :hv : got :x
 false	invalid blend : expected :blend, :add, :mod, or :none : got number
+false	invalid argument 'x' : expected number : got nil
+false	invalid argument 'rgba' : expected number : got bytes
+false	invalid argument 'alpha' : expected number : got tag
+false	invalid argument 'size' : expected number : got nil
+false	invalid argument 'sounds' : expected number : got nil
+false	invalid argument 'w' : expected number : got nil
+false	invalid argument 'f' : expected number : got bytes
+false	invalid argument 'x' : expected number : got nil
+false	invalid image : expected image : got nil
+false	invalid image : expected image : got native
+false	invalid image : expected image : got :img
+false	invalid sound : expected sound : got native
+false	invalid font : expected font : got nil
 :ok	false	false

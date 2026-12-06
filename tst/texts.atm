@@ -9,6 +9,8 @@ func try (f) {
     print(catch true { f() })
 }
 
+pin fnt = sdl.font("res/tiny.ttf", 8)
+
 ;; each function that takes a text, with `v`
 func all (v) {
     try(\{ sdl.window [title=v] })
@@ -18,8 +20,8 @@ func all (v) {
     try(\{ sdl.font(v, 8) })
     try(\{ sdl.sound(v) })
     try(\{ sdl.music(v) })
-    try(\{ sdl.text(nil, v, 0, 0, 0xFFFFFFFF) })
-    try(\{ sdl.text_size(nil, v) })
+    try(\{ sdl.text(fnt, v, 0, 0, 0xFFFFFFFF) })
+    try(\{ sdl.text_size(fnt, v) })
     try(\{ sdl.test.shot(v) })
 }
 

@@ -8,7 +8,7 @@ print(type(fnt))
 print(sdl.font("res/none.ttf", 10))
 print(sdl.text_size(fnt, "Atmos"))
 print(sdl.text_size(fnt, ""))
-print(sdl.text_size(nil, "Atmos"))
+print(catch true { sdl.text_size(nil, "Atmos") })
 
 loop on :draw {
     sdl.line(0x404040FF, 40, 0, 40, 40)

@@ -1,4 +1,4 @@
 :live	true
 :dead	true
-:size	0	0
-:ok
+false	invalid font : expected font : got dead native
+false	invalid font : expected font : got dead native

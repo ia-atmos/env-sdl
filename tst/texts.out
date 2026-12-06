@@ -13,13 +13,13 @@ false	invalid text : expected bytes : got slice.bytes (a copy is data.copy(s))
 :copy	false
 :live	false
 :dead	true
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
-false	invalid access : dead bytes pinned at texts.atm:36
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38
+false	invalid access : dead bytes pinned at texts.atm:38

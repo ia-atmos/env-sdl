@@ -1,7 +1,7 @@
 :native
 nil
 true	true
--1
+false	invalid sound : expected sound : got nil
 true
 true
 true
