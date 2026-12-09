@@ -1,0 +1,26 @@
+;; Under --test, the runtime runs no loop: a test runs a frame with
+;; sdl.test.frame(), as the loop would: `:frame` (of 1/fps s), the time,
+;; the passes of drawing, the screen.
+;; flags: --test
+
+test {
+    sdl.window [title="test-frame", width=8, height=4, fps=50]
+    spawn {
+        loop e on :frame {
+            print(:frame, e.n, e.us)
+        }
+    }
+    spawn {
+        loop us on :clock {
+            print(:clock, us)
+        }
+    }
+    spawn {
+        loop on :draw {
+            print(:draw, sdl.frame())
+        }
+    }
+    sdl.test.frame()
+    sdl.test.frame()
+    print(:ok)
+}

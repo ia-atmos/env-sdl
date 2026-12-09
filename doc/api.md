@@ -104,7 +104,10 @@ Positions and sizes are numbers, truncated to integers.
 
 ## The frame and the events
 
-The program runs inside the loop of SDL. Each frame is, in this order:
+The program runs in the loop of the runtime, whose primary environment
+is this one (its table, at the end of `env.atm`: `sleep` waits for the
+rest of a frame, `step` runs a frame, `finalize` closes SDL). Each frame
+is, in this order:
 
 1. the input: the events of SDL, then the scripted input of the test
    mode;
@@ -115,7 +118,11 @@ The program runs inside the loop of SDL. Each frame is, in this order:
 4. with a window: the clear (black), the passes of drawing (`:draw`),
    the [function of flush](#the-door-in-c), the screenshot, the
    present;
-5. the rest of the frame, to the cap of frames per second.
+5. the rest of the frame, to the cap of frames per second (`sleep`).
+
+The time is emitted by the environment, after `:frame`, and not by the
+runtime (`sleep` returns 0): it is the time of the frame, scaled by
+`sdl.clock`, also with no timer pending.
 
 The events:
 
@@ -320,6 +327,7 @@ For what a test cannot `emit`, `sdl.test`:
 | `sdl.test.mouse(x, y)` | the position for `sdl.mouse` |
 | `sdl.test.clear()` | clears the screen, as a frame does before `:draw` |
 | `sdl.test.shot(path)` | saves the screen as a PNG |
+| `sdl.test.frame()` | runs a frame, as the loop does: `:frame` (of 1/fps s), the time, the passes of drawing, the screen (under `--test`, the runtime runs no loop) |
 
 ```
 test {
