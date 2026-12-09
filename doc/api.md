@@ -72,12 +72,12 @@ pin SND = [ shot = sdl.sound("shot.wav") ]
 ```
 
 A function whose file is missing returns `nil` (`sdl.image`,
-`sdl.font`, `sdl.sound`; `sdl.music` returns false). A value that is
+`sdl.font`, `sdl.sound`, `sdl.music`). A value that is
 wrong is an error at the call, never a silent default:
 
 - a required argument that is missing (`nil`), or a number of another
   type: `invalid argument 'x' : expected number : got nil`;
-- an image, a font, or a sound that is not one, or that is dead (its
+- an image, a font, a sound, or a music that is not one, or that is dead (its
   block ended): `invalid image : expected image : got nil`;
 - a path, a text, or a title that is not a string (`bytes`); a key that
   is not a tag (or a string) or that SDL does not know; a pass that is
@@ -248,13 +248,19 @@ loop on :draw {
 |---|---|
 | `sdl.sound(path)` | a sound (wav, ogg, ...), or `nil` |
 | `sdl.play(snd [,vol])` | plays a sound once, with a volume from 0 to 1 (default 1) times the volume of the sounds; the channel, or -1 |
-| `sdl.music(path [,loops [,from, to]])` | plays a music `loops` times (default -1, forever; `from` and `to` default 0), in place of the current one; the same music that plays goes on; with `to` (seconds) it loops forever, going back to `from` when it passes `to` (checked once per frame); whether the file was loaded |
+| `sdl.music(path)` | a music (wav, ogg, a tracker module, ...), or `nil`; as a sound, a value: pinned, it stops when its block ends |
+| `sdl.music_play(mus [,loops [,from, to]])` | plays a music `loops` times (default -1, forever; `from` and `to` default 0), in place of the current one; the same music that plays goes on; with `to` (seconds) it loops forever, going back to `from` when it passes `to` (checked once per frame) |
 | `sdl.music_pos()` | the position of the music, in seconds, or -1 |
 | `sdl.music_stop([fade])` | stops the music, fading out in `fade` milliseconds (default 0) |
 | `sdl.volume(sounds, music)` | the volumes, from 0 to 1 |
 
-With no audio device (`SDL_ATM_MUTE`, or none available), a sound
-whose file exists is a value that plays nothing.
+With no audio device (`SDL_ATM_MUTE`, or none available), a sound or a
+music whose file exists is a value that plays nothing.
+
+```
+pin mus = sdl.music("theme.ogg") --> assert
+sdl.music_play(mus)         ;; until the block of `mus` ends
+```
 
 ## Input and time
 

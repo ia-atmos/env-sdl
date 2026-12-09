@@ -30,5 +30,6 @@ false	invalid image : expected image : got nil
 false	invalid image : expected image : got native
 false	invalid image : expected image : got :img
 false	invalid sound : expected sound : got native
+false	invalid music : expected music : got nil
 false	invalid font : expected font : got nil
 :ok	false	false

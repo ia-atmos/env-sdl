@@ -44,6 +44,7 @@ try(\{ sdl.draw(nil, 0, 0) })
 try(\{ sdl.draw(fnt, 0, 0) })
 try(\{ sdl.size(:img) })
 try(\{ sdl.play(img) })
+try(\{ sdl.music_play(nil) })
 try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF) })
 sdl.part(img, 0,0,1,1, 0,0)             ;; alpha: nil is 255
 sdl.draw_ex(img, 0,0,1,1, 0,0,1,1)      ;; angle, flip, rgba, blend: nil

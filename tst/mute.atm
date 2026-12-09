@@ -1,5 +1,5 @@
 ;; With SDL_ATM_MUTE, no audio device is opened: a sound whose file
-;; exists is a value that plays nothing, and a music is not loaded.
+;; exists is a value that plays nothing, and so is a music.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_MUTE=1
 
 sdl.window [title="mute", width=20, height=20]
@@ -8,7 +8,9 @@ pin shot = sdl.sound("../exs/rocks/snds/shot.wav")
 print(type(shot))
 print(sdl.sound("res/none.wav"))
 print(sdl.play(shot))
-print(sdl.music("../exs/rocks/snds/start.wav"))
+pin mus = sdl.music("../exs/rocks/snds/start.wav")
+print(type(mus))
+sdl.music_play(mus)
 sdl.music_stop()
 sdl.volume(0, 0)
 await :draw
