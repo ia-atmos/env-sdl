@@ -57,6 +57,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 40 | Texts read checked (`$x:text`, `a_bytes_c`): a slice or dead bytes is an error (`atmos` #115a/#120a, the author) | done on the branch `lang-next` (2026-12-04), `9affe8f` |
 | 41 | The review of 2026-12-05 (`atmos` #135, lang `.claude/plans/261205-review.md`): D-E1..E8, `:atmos`, docs | done on the branch `lang-next` (2026-12-05) |
 | 42 | Numbers read checked (`$x:int`), natives required, wrong options raise; unknown fields ignored (`atmos` #166, the author) | done on the branch `lang-next` (2026-12-06) |
+| 43 | Modifier keys as hierarchical tags (`:Shift.Left`, `:Ctrl.Right`, `:Alt.*`, `:Meta.*`), others keep the SDL names (`atmos-envs` #21, the author): with the move to the table (#36), on `lang-next`, after env-pico | waits: `atmos-envs` (env-pico first) |
 
 ## A. Decisions waiting for the author
 
