@@ -118,7 +118,10 @@ is, in this order:
 4. with a window: the clear (black), the passes of drawing (`:draw`),
    the [function of flush](#the-door-in-c), the screenshot, the
    present;
-5. the rest of the frame, to the cap of frames per second (`sleep`).
+5. the rest of the frame, to the cap of frames per second (`sleep`);
+   with measured frames (not `fixed`, not the test mode), a timer due
+   before the next frame wakes it, and its time passes then, before the
+   frame (the input waits for the frame).
 
 The time is emitted by the environment, after `:frame`, and not by the
 runtime (`sleep` returns 0): it is the time of the frame, scaled by
