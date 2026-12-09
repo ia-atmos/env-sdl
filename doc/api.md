@@ -96,10 +96,10 @@ sdl.key(:Abc)           ;; invalid key : unknown key : :Abc
 sdl.draw(img, nil, 0)   ;; invalid argument 'x' : expected number : got nil
 ```
 
-A slice of bytes (`s@(1, +)`) or dead bytes have no text for C: as a
+A slice of bytes (`s@(1, #)`) or dead bytes have no text for C: as a
 name, a path, a text, or a title, they are an error of the runtime
 (`invalid text : expected bytes : got slice.bytes`); a copy
-(`data.copy(s@(1, +))`) is bytes. Colors are numbers `0xRRGGBBAA`.
+(`data.copy(s@(1, #))`) is bytes. Colors are numbers `0xRRGGBBAA`.
 Positions and sizes are numbers, truncated to integers.
 
 ## The frame and the events

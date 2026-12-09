@@ -29,7 +29,7 @@ sdl.window [title="texts", width=8, height=4]
 try(\{ sdl.key("Nope") })
 
 val h = "xLeft"
-val sl = h@(1, +)
+val sl = h@(1, #)
 print(:slice, type(sl))
 all(sl)
 print(:copy, sdl.key(data.copy(sl)))

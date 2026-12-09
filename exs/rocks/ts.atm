@@ -27,25 +27,14 @@ func random_signal () {
 
 ;; Simple "physics" to update Meteor/Shot `rect` position based on `vel` speed:
 ;;  * updates rect every 'step' frame
-;;  * terminates when rect leaves the screen
+;;  * terminates when rect leaves the screen (checked after each step)
 
 task Move_T (rect, vel) {
-    watching until (out_of_screen()) {
-        loop us on :clock {
-            val dt = us / 1s
-            set rect.x = rect.x + (vel.x * dt)
-            set rect.y = rect.y + (vel.y * dt)
-        }
-    } where {
-        out_of_screen = func () {
-            ifs {
-                rect.x < 0 => true
-                rect.x > W => true
-                rect.y < 0 => true
-                rect.y > H => true
-                else       => false
-            }
-        }
+    loop us on :clock {
+        val dt = us / 1s
+        set rect.x = rect.x + (vel.x * dt)
+        set rect.y = rect.y + (vel.y * dt)
+        until (rect.x < 0) || (rect.x > W) || (rect.y < 0) || (rect.y > H)
     }
 }
 
