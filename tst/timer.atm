@@ -1,0 +1,11 @@
+;; With measured frames (no SDL_ATM_FRAMES), a timer due before the next
+;; frame is not late: the sleep wakes for it, and its time passes before
+;; the frame (frames of 1/10 s, a timer of 5 ms set in `:draw`).
+
+sdl.window [title="timer", width=8, height=4, fps=10]
+await :draw
+val n = sdl.frame()
+await 5ms
+print(:timer, sdl.frame() - n)
+await :draw
+print(:frame, sdl.frame() - n)

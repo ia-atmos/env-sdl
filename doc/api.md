@@ -71,13 +71,43 @@ pin img = sdl.image("ship.png") --> assert
 pin SND = [ shot = sdl.sound("shot.wav") ]
 ```
 
-A function that fails returns `nil` (a missing file), or does nothing
-(a value that is not an image). Colors are numbers `0xRRGGBBAA`.
+A function whose file is missing returns `nil` (`sdl.image`,
+`sdl.font`, `sdl.sound`, `sdl.music`). A value that is
+wrong is an error at the call, never a silent default:
+
+- a required argument that is missing (`nil`), or a number of another
+  type: `invalid argument 'x' : expected number : got nil`;
+- an image, a font, a sound, or a music that is not one, or that is dead (its
+  block ended): `invalid image : expected image : got nil`;
+- a path, a text, or a title that is not a string (`bytes`); a key that
+  is not a tag (or a string) or that SDL does not know; a pass that is
+  not a tag, or more than 7; a value of `align`, `flip`, or `blend` that
+  is not one of its tags; a `width`, `height`, `fps` that is not a
+  number, a `logical` that is not `[w, h]`; a second `sdl.window`.
+
+An optional argument, in brackets in the tables below, takes its
+default when it is `nil`. A field of `sdl.window` that the environment
+does not know is ignored (the author's rule: a field more is not an
+error).
+
+```
+sdl.key('A')            ;; invalid key : expected tag : got number
+sdl.key(:Abc)           ;; invalid key : unknown key : :Abc
+sdl.draw(img, nil, 0)   ;; invalid argument 'x' : expected number : got nil
+```
+
+A slice of bytes (`s@(1, #)`) or dead bytes have no text for C: as a
+name, a path, a text, or a title, they are an error of the runtime
+(`invalid text : expected bytes : got slice.bytes`); a copy
+(`data.copy(s@(1, #))`) is bytes. Colors are numbers `0xRRGGBBAA`.
 Positions and sizes are numbers, truncated to integers.
 
 ## The frame and the events
 
-The program runs inside the loop of SDL. Each frame is, in this order:
+The program runs in the loop of the runtime, whose primary environment
+is this one (its table, at the end of `env.atm`: `sleep` waits for the
+rest of a frame, `step` runs a frame, `finalize` closes SDL). Each frame
+is, in this order:
 
 1. the input: the events of SDL, then the scripted input of the test
    mode;
@@ -88,7 +118,14 @@ The program runs inside the loop of SDL. Each frame is, in this order:
 4. with a window: the clear (black), the passes of drawing (`:draw`),
    the [function of flush](#the-door-in-c), the screenshot, the
    present;
-5. the rest of the frame, to the cap of frames per second.
+5. the rest of the frame, to the cap of frames per second (`sleep`);
+   with measured frames (not `fixed`, not the test mode), a timer due
+   before the next frame wakes it, and its time passes then, before the
+   frame (the input waits for the frame).
+
+The time is emitted by the environment, after `:frame`, and not by the
+runtime (`sleep` returns 0): it is the time of the frame, scaled by
+`sdl.clock`, also with no timer pending.
 
 The events:
 
@@ -103,8 +140,11 @@ The events:
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- `key` is the name of the key (`'A'`, `'Return'`, `'Left Shift'`), and
-  `code` the name of its scancode: the key at that place of a US
+- `key` is the name of the key as a tag, the name of SDL as it is
+  (`:A`, `:Return`, `:Space`), but a modifier is a hierarchical tag,
+  `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` (the GUI
+  keys), so that `e.key ?? :Shift` asks the kind; and `code` the name of its
+  scancode, a tag too: the key at that place of a US
   keyboard. They differ on other layouts.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
   button.
@@ -132,7 +172,7 @@ sdl.window [title=, width=, height=, logical=[w,h], fps=, fixed=,
 
 Opens the window. With no window, there is no `:draw`.
 
-- `title`, `width`, `height`: default `'Atmos'`, 640, 480.
+- `title`, `width`, `height`: default `"Atmos"`, 640, 480.
 - `logical`: the size that the program draws in, scaled to the window.
 - `fps`: the cap of frames per second, less the time spent in the frame
   (default 60; 0, no cap: frames as fast as they go). The time of a
@@ -168,11 +208,11 @@ test mode, the window keeps its size.
 | Function | |
 |---|---|
 | `sdl.image(path [,keep])` | an image from a file, or `nil` |
-| `sdl.size(img)` | its width and its height (0, 0 if not an image) |
+| `sdl.size(img)` | its width and its height |
 | `sdl.draw(img, x, y)` | the whole image at a position |
 | `sdl.part(img, sx,sy,sw,sh, x,y [,alpha])` | a part of an image at a position, with an alpha from 0 to 255 (default 255) |
 | `sdl.scale(img, sx,sy,sw,sh, x,y,w,h [,alpha])` | a part of an image into a rectangle of another size |
-| `sdl.draw_ex(img, sx,sy,sw,sh, x,y,w,h [,angle [,flip [,rgba [,blend]]]])` | a part of an image into a rectangle, rotated by `angle` degrees (clockwise, around its center), flipped (`:h`, `:v`, `:hv`), with its color and alpha modulated by `rgba` (default `0xFFFFFFFF`), and a blend mode (`:blend` default, `:add`, `:mod`, `:none`); in the software path, no rotation and no flips |
+| `sdl.draw_ex(img, sx,sy,sw,sh, x,y,w,h [,angle [,flip [,rgba [,blend]]]])` | a part of an image into a rectangle, rotated by `angle` degrees (default 0; clockwise, around its center), flipped (`:h`, `:v`, `:hv`), with its color and alpha modulated by `rgba` (default `0xFFFFFFFF`), and a blend mode (`:blend` default, `:add`, `:mod`, `:none`); in the software path, no rotation and no flips |
 | `sdl.fill(rgba, x,y,w,h)` | a filled rectangle, blended |
 | `sdl.rect(rgba, x,y,w,h)` | the outline of a rectangle |
 | `sdl.line(rgba, x1,y1,x2,y2)` | a line |
@@ -213,19 +253,25 @@ loop on :draw {
 |---|---|
 | `sdl.sound(path)` | a sound (wav, ogg, ...), or `nil` |
 | `sdl.play(snd [,vol])` | plays a sound once, with a volume from 0 to 1 (default 1) times the volume of the sounds; the channel, or -1 |
-| `sdl.music(path [,loops [,from, to]])` | plays a music `loops` times (default -1, forever), in place of the current one; the same music that plays goes on; with `to` (seconds) it loops forever, going back to `from` when it passes `to` (checked once per frame); whether the file was loaded |
+| `sdl.music(path)` | a music (wav, ogg, a tracker module, ...), or `nil`; as a sound, a value: pinned, it stops when its block ends |
+| `sdl.music_play(mus [,loops [,from, to]])` | plays a music `loops` times (default -1, forever; `from` and `to` default 0), in place of the current one; the same music that plays goes on; with `to` (seconds) it loops forever, going back to `from` when it passes `to` (checked once per frame) |
 | `sdl.music_pos()` | the position of the music, in seconds, or -1 |
 | `sdl.music_stop([fade])` | stops the music, fading out in `fade` milliseconds (default 0) |
 | `sdl.volume(sounds, music)` | the volumes, from 0 to 1 |
 
-With no audio device (`SDL_ATM_MUTE`, or none available), a sound
-whose file exists is a value that plays nothing.
+With no audio device (`SDL_ATM_MUTE`, or none available), a sound or a
+music whose file exists is a value that plays nothing.
+
+```
+pin mus = sdl.music("theme.ogg") --> assert
+sdl.music_play(mus)         ;; until the block of `mus` ends
+```
 
 ## Input and time
 
 | Function | |
 |---|---|
-| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode |
+| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode (a tag, as in the events, or a string); a kind of modifier (`:Ctrl`, `:Shift`, `:Alt`, `:Meta`) is either of the two |
 | `sdl.mouse()` | the last position of the mouse |
 | `sdl.clock(f)` | the clock of Atmos goes `f` times as fast as the frames (default 1; 0 stops it), carrying the remainder to the next frame; the time of `:frame` is not affected |
 | `sdl.frame()` | the number of the current frame, from 1 |
@@ -234,7 +280,7 @@ whose file exists is a value that plays nothing.
 ```
 sdl.clock(0)                ;; pauses what awaits the clock
 loop e on :frame {          ;; and goes on with the frames
-    if sdl.key('Left') {
+    if sdl.key(:Left) {
         set x = x - 1
     }
 }
@@ -292,6 +338,7 @@ For what a test cannot `emit`, `sdl.test`:
 | `sdl.test.mouse(x, y)` | the position for `sdl.mouse` |
 | `sdl.test.clear()` | clears the screen, as a frame does before `:draw` |
 | `sdl.test.shot(path)` | saves the screen as a PNG |
+| `sdl.test.frame()` | runs a frame, as the loop does: `:frame` (of 1/fps s), the time, the passes of drawing, the screen (under `--test`, the runtime runs no loop) |
 
 ```
 test {
@@ -322,15 +369,15 @@ private to it.
 | `SDL_Renderer* sdl_ren(void)` | the renderer, or `NULL` |
 | `SDL_Surface* sdl_scr(void)` | the screen surface in the software path, or `NULL` |
 | `void sdl_size(int* w, int* h)` | the size the program draws in |
-| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless raw) |
+| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless kept, `sdl.image(path, true)`) |
 | `SDL_Texture* sdl_tex(AVal img)` | the texture of an image (made at its first use), or `NULL` |
-| `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (raw) |
+| `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (kept: in its own format) |
 | `void sdl_on_flush(void (*f)(int render))` | `f` runs at each frame, after the passes of drawing and before the screenshot and the present; `render` is 0 in a frame of the test mode that has no screenshot (unless `SDL_ATM_RENDER`) |
 | `int SDL_FRAME`, `int SDL_TESTING`, `int SDL_TEST` | as `sdl.frame()` and `sdl.testing()`, and under `--test` |
 | `int SDL_MX`, `int SDL_MY` | as `sdl.mouse()` |
 
 The surface of an image has the format of its file until its first draw
-in the software path, which converts it to ARGB8888 (unless raw).
+in the software path, which converts it to ARGB8888 (unless kept).
 
 ```
 ```:prelude.c

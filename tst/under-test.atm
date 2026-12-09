@@ -8,14 +8,15 @@ test {
     print(:testing, sdl.testing())
 
     pin snd = sdl.sound("../exs/rocks/snds/shot.wav")
-    print(:sound, type(snd), sdl.play(snd), sdl.music("../exs/rocks/snds/start.wav"))
+    pin mus = sdl.music("../exs/rocks/snds/start.wav")
+    print(:sound, type(snd), sdl.play(snd), type(mus))
 
-    sdl.test.key('A', true)
+    sdl.test.key(:A, true)
     sdl.test.mouse(3, 2)
-    print(:key, sdl.key('A'), sdl.key('B'))
+    print(:key, sdl.key(:A), sdl.key(:B))
     print(:mouse, sdl.mouse())
-    sdl.test.key('A', false)
-    print(:key, sdl.key('A'))
+    sdl.test.key(:A, false)
+    print(:key, sdl.key(:A))
 
     spawn {
         loop on :draw {

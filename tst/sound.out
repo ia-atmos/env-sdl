@@ -1,10 +1,7 @@
-native
+:native
 nil
 true	true
--1
-true
-true
-true
-false
-true
-ok
+false	invalid sound : expected sound : got nil
+:native
+nil
+:ok

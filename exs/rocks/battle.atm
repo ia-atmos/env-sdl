@@ -1,5 +1,6 @@
 ;; A battle: the pools of ships, shots, and meteors, and the collisions.
 
+import math
 val base = import "base.atm"
 val ts   = import "ts.atm"     ;; tasks of ships, shots, meteors
 
@@ -10,9 +11,9 @@ val V = [
         tag = :L,
         pos = base.PP(10, 50),      ;; x,y initial position
         ctl = [                     ;; key controls
-            move  = [ l='A', r='D', u='W', d='S'],
+            move  = [ l=:A, r=:D, u=:W, d=:S],
             frame = [ l=0, r=1, u=2, d=3 ],
-            shot  = 'Left Shift',
+            shot  = :Shift.Left,
         ],
         lim = [ x1=0, x2=base.W/2 ], ;; x limits (half of screen)
         shot = [ tag=:l, x=1 ],     ;; shot tag, x direction
@@ -22,9 +23,9 @@ val V = [
         tag = :R,
         pos = base.PP(90, 50),
         ctl = [
-            move = [ l='Left', r='Right', u='Up', d='Down' ],
+            move = [ l=:Left, r=:Right, u=:Up, d=:Down ],
             frame = [ l=1, r=0, u=2, d=3 ],
-            shot = 'Right Shift',
+            shot = :Shift.Right,
         ],
         lim = [ x1=base.W/2, x2=base.W ],
         shot = [ tag=:r, x= -1 ],
@@ -66,7 +67,7 @@ task Battle () {
         par {                   ;; METEORS
             ;; Spawns new meteros in the game every period:
             loop {
-                val dt = math.random(1000, 5000)
+                val dt = math.random(1000, 5001)
                 await (dt * 1ms)
                 spawn @meteors ts.Meteor()
             }

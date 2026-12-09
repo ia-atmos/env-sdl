@@ -1,0 +1,55 @@
+;; A slice of bytes, or dead bytes, has no text for C: passed as a name,
+;; a path, a text, or a title, it is an error at the call, and never an
+;; empty text (lang `$x:text`, a_bytes_c).
+;; env: SDL_ATM_FRAMES=1:16
+
+import data
+
+func try (f) {
+    print(catch true { f() })
+}
+
+pin fnt = sdl.font("res/tiny.ttf", 8)
+
+;; each function that takes a text, with `v`
+func all (v) {
+    try(\{ sdl.window [title=v] })
+    try(\{ sdl.key(v) })
+    try(\{ sdl.test.key(v, true) })
+    try(\{ sdl.image(v) })
+    try(\{ sdl.font(v, 8) })
+    try(\{ sdl.sound(v) })
+    try(\{ sdl.music(v) })
+    try(\{ sdl.text(fnt, v, 0, 0, 0xFFFFFFFF) })
+    try(\{ sdl.text_size(fnt, v) })
+    try(\{ sdl.test.shot(v) })
+}
+
+sdl.window [title="texts", width=8, height=4]
+try(\{ sdl.key("Nope") })
+
+val h = "xLeft"
+val sl = h@(1, #)
+print(:slice, type(sl))
+all(sl)
+print(:copy, sdl.key(data.copy(sl)))
+
+task T () {
+    set pub = "Left" ++ ""
+    await false
+}
+pin g = []
+spawn {
+    await :start
+    val s = g.t.pub         ;; bytes that the task owns
+    print(:live, sdl.key(s))
+    await :go
+    print(:dead, s ?? :dead.bytes)
+    all(s)
+}
+do {
+    pin t = spawn T()
+    set :out g.t = t
+    emit :start
+}
+emit :go

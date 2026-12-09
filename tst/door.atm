@@ -29,7 +29,7 @@ pin img = sdl.image("res/quad.png")
 print(`:number sdl_sfc($img)->w`, `:boolean sdl_sfc(a_nil()) == NULL`)
 print(`:number ({ Uint8 r,g,b,a; SDL_Surface* s = sdl_sfc($img); SDL_GetRGBA(((Uint32*)s->pixels)[0], s->format, &r,&g,&b,&a); r; })`)
 
-pin blue = `:value door_image()`
+pin blue = `:atmos door_image()`
 print(type(blue), sdl.size(blue))
 
 loop on :draw {

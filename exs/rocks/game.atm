@@ -1,6 +1,7 @@
 ;; The "Rocks!" game, as a module: the task `Game`, which `main.atm` runs.
 ;; The window, the background, the points, and the main loop.
 
+import math, os, to
 val base   = import "base.atm"    ;; size, helpers, font, sounds
 val battle = import "battle.atm"  ;; actual battle gameplay
 
@@ -14,7 +15,7 @@ task Game (seed) {
         width  = W,
         height = H,
     ]
-    math.randomseed(tonumber(seed) || os.time())
+    math.randomseed(to.number(seed) || os.time())
 
     spawn {    ;; BACKGROUND
         ;;;
@@ -41,8 +42,8 @@ task Game (seed) {
         val l = base.PP(10, 90)
         val r = base.PP(90, 90)
         loop on :draw {
-            base.write(tostring(points.L), l)
-            base.write(tostring(points.R), r)
+            base.write(to.string(points.L), l)
+            base.write(to.string(points.R), r)
         }
     }
 
@@ -55,7 +56,7 @@ task Game (seed) {
     ;;;
     loop {
         ;; ENTER-TO-START
-        watching :key.dn [key='Return'] {
+        watching :key.dn [key=:Return] {
             ;;;
             ;; Spawns the blinking message, and awaits a :Return press.
             ;;;
@@ -84,7 +85,7 @@ task Game (seed) {
         ;;  * awaits 'P' to unmute the battle
         spawn {
             loop {
-                await :key.dn [key='P']
+                await :key.dn [key=:P]
                 mute b(true)
                 spawn {
                     pin tex = sdl.image("imgs/pause.png") --> assert
@@ -94,7 +95,7 @@ task Game (seed) {
                         sdl.draw(tex, pt.x - (w/2), pt.y - (h/2))
                     }
                 }
-                await :key.dn [key='P']
+                await :key.dn [key=:P]
                 mute b(false)
             }
         }

@@ -1,0 +1,12 @@
+;; Under --test, a main chunk that still awaits after its `test` blocks
+;; does not enter the loop of SDL: the program ends (with no window that
+;; shows, as the loop would run forever).
+;; flags: --test
+
+test {
+    sdl.window [title="test-pending", width=8, height=4]
+    print(:test)
+}
+print(:main)
+await :key.dn
+print(:never)

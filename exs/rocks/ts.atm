@@ -1,5 +1,7 @@
 ;; The tasks of ships, shots, and meteors.
+;; (`math.random(a, b)` excludes `b`: the bounds of the original + 1.)
 
+import math
 val base = import "base.atm"
 val W, H, SND = base.W, base.H, base.SND
 
@@ -20,30 +22,19 @@ func between (min, v, max) {
 }
 
 func random_signal () {
-    if (math.random(0,1) == 1) => 1 => -1
+    if (math.random(0,2) == 1) => 1 => -1
 }
 
 ;; Simple "physics" to update Meteor/Shot `rect` position based on `vel` speed:
 ;;  * updates rect every 'step' frame
-;;  * terminates when rect leaves the screen
+;;  * terminates when rect leaves the screen (checked after each step)
 
 task Move_T (rect, vel) {
-    watching until (out_of_screen()) {
-        loop us on :clock {
-            val dt = us / 1s
-            set rect.x = rect.x + (vel.x * dt)
-            set rect.y = rect.y + (vel.y * dt)
-        }
-    } where {
-        out_of_screen = func () {
-            ifs {
-                rect.x < 0 => true
-                rect.x > W => true
-                rect.y < 0 => true
-                rect.y > H => true
-                else       => false
-            }
-        }
+    loop us on :clock {
+        val dt = us / 1s
+        set rect.x = rect.x + (vel.x * dt)
+        set rect.y = rect.y + (vel.y * dt)
+        until (rect.x < 0) || (rect.x > W) || (rect.y < 0) || (rect.y > H)
     }
 }
 
@@ -53,14 +44,14 @@ task Meteor () {
 
     val y_sig = random_signal()
 
-    val vx = (1 + (math.random(0,W//5))) * random_signal()
-    val vy = (1 + (math.random(0,H//5))) * y_sig
+    val vx = (1 + (math.random(0,(W//5)+1))) * random_signal()
+    val vy = (1 + (math.random(0,(H//5)+1))) * y_sig
 
     val w = ww / METEOR_FRAMES
     var dx = 0
 
     val rect = [ x=x, y=y, w=w, h=h ] where {
-        x = math.random(0,W)
+        x = math.random(0,W+1)
         y = if y_sig==1 => 0 => H
     }
     set pub = [
@@ -69,7 +60,7 @@ task Meteor () {
     ]
 
     par :any {
-        val dt = math.random(1, METEOR_AWAIT)
+        val dt = math.random(1, METEOR_AWAIT+1)
         await (dt * 1ms)
         par :any {
             await Move_T(rect, [x=vx,y=vy])

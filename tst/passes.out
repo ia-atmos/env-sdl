@@ -1,6 +1,6 @@
-draw
-overlay
+:draw
+:overlay
 flush	1
-draw
-overlay
+:draw
+:overlay
 flush	1

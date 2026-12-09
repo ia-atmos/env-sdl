@@ -1,0 +1,7 @@
+:frame	1	20000
+:clock	20000
+:draw	1
+:frame	2	20000
+:clock	20000
+:draw	2
+:ok
