@@ -59,7 +59,7 @@ The images and sounds have their own authors: see `imgs/CREDITS` and
 ```
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SDL_ATM_FRAMES=320:16 \
-SDL_ATM_KEYS="5:dn:Return,20:dn:Left Shift,21:up:Left Shift" \
+SDL_ATM_KEYS="5:dn:Return,20:dn:Shift.Left,21:up:Shift.Left" \
 SDL_ATM_SHOT="100:/tmp/battle.png,310:/tmp/score.png" \
 atmos main
 ```

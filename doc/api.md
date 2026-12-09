@@ -138,7 +138,9 @@ The events:
 | `:draw` | | once per frame, with a window |
 
 - `key` is the name of the key as a tag, the name of SDL as it is
-  (`:A`, `:Return`, `:"Left Shift"`), and `code` the name of its
+  (`:A`, `:Return`, `:Space`), but a modifier is a hierarchical tag,
+  `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` (the GUI
+  keys), so that `e.key ?? :Shift` asks the kind; and `code` the name of its
   scancode, a tag too: the key at that place of a US
   keyboard. They differ on other layouts.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
@@ -266,7 +268,7 @@ sdl.music_play(mus)         ;; until the block of `mus` ends
 
 | Function | |
 |---|---|
-| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode (a tag, as in the events, or a string) |
+| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode (a tag, as in the events, or a string); a kind of modifier (`:Ctrl`, `:Shift`, `:Alt`, `:Meta`) is either of the two |
 | `sdl.mouse()` | the last position of the mouse |
 | `sdl.clock(f)` | the clock of Atmos goes `f` times as fast as the frames (default 1; 0 stops it), carrying the remainder to the next frame; the time of `:frame` is not affected |
 | `sdl.frame()` | the number of the current frame, from 1 |
