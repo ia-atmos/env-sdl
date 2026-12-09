@@ -57,8 +57,8 @@ no decision needed), **waits** (waits for another session), **told**
 | 40 | Texts read checked (`$x:text`, `a_bytes_c`): a slice or dead bytes is an error (`atmos` #115a/#120a, the author) | done on the branch `lang-next` (2026-12-04), `9affe8f` |
 | 41 | The review of 2026-12-05 (`atmos` #135, lang `.claude/plans/261205-review.md`): D-E1..E8, `:atmos`, docs | done on the branch `lang-next` (2026-12-05) |
 | 42 | Numbers read checked (`$x:int`), natives required, wrong options raise; unknown fields ignored (`atmos` #166, the author) | done on the branch `lang-next` (2026-12-06) |
-| 43 | Modifier keys as hierarchical tags (`:Shift.Left`, `:Ctrl.Right`, `:Alt.*`, `:Meta.*`), others keep the SDL names (`atmos-envs` #21, the author): with the move to the table (#36), on `lang-next`, after env-pico | ready on the branch `lang-next` (`5d8b39d`, not pushed): waits for `atmos` to tell the ports |
-| 44 | The move on `lang-next` (`atmos` #199, the author): 1 the table (#36) `5c69aec`; 2 music as a pinned value `dd368eb`; 3 `pin sdl = &[...]` blocked (a frozen function has no native code); 4 modifier tags (#43); #197 ranges: none to change | 1, 2 done; 3 waits for the author; 4 waits for `atmos` |
+| 43 | Modifier keys as hierarchical tags (`:Shift.Left`, `:Ctrl.Right`, `:Alt.*`, `:Meta.*`), others keep the SDL names (`atmos-envs` #21, the author): with the move to the table (#36), on `lang-next`, after env-pico | done on the branch `lang-next` (2026-12-09), `5d8b39d` |
+| 44 | The move on `lang-next` (`atmos` #199, the author): 1 the table (#36) `5c69aec`; 2 music as a pinned value `dd368eb`; 3 `pin sdl = &[...]` blocked (a frozen function has no native code); 4 modifier tags (#43); #197 ranges: none to change | 1, 2, 4 done; 3 waits for the author |
 
 ## A. Decisions waiting for the author
 
@@ -161,6 +161,10 @@ no decision needed), **waits** (waits for another session), **told**
   `env-sdl#N`.
 
 ## D. Sessions to talk to
+
+- A change of the Atmos API (what a program writes) waits for the word
+  of `atmos` before the push, so that the ports are told first
+  (`atmos`, 2026-12-09, after #44 step 4).
 
 - Coordination, status, and questions for the author: `atmos`,
   session_011eECohhJbc4GMpAj3yyeEo (since 2026-11-24,
