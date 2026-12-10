@@ -56,6 +56,12 @@ number of frames and scripted input, and compare their traces and their
 screenshots, pixel by pixel. The test mode is in
 [`doc/api.md`](doc/api.md#the-test-mode).
 
+Under `--test` (`test` blocks), the runtime runs no loop: the time and
+the input come only from the test (`sdl.test.frame()` runs a frame). To
+run a program for real without a window (an export, CI), run it
+normally with `SDL_VIDEODRIVER=dummy`, as pico-slides does for its PDF
+export.
+
 # Status
 
 The environment of the three games ported over SDL2 (Pingus, SNKRX,
