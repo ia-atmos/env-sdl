@@ -60,7 +60,7 @@ no decision needed), **waits** (waits for another session), **told**
 | 43 | Modifier keys as hierarchical tags (`:Shift.Left`, `:Ctrl.Right`, `:Alt.*`, `:Meta.*`), others keep the SDL names (`atmos-envs` #21, the author): with the move to the table (#36), on `lang-next`, after env-pico | done on the branch `lang-next` (2026-12-09), `5d8b39d` |
 | 44 | The move on `lang-next` (`atmos` #199, the author): 1 the table (#36) `5c69aec`; 2 music as a pinned value `dd368eb`; 3 `pin sdl = &[...]` blocked (a frozen function has no native code); 4 modifier tags (#43); #197 ranges: none to change | closed (2026-12-09): 1, 2, 4 done; 3 dropped by the author (atmos#203 c: a frozen value is deep and pure, a native binding cannot promise it) |
 | 45 | `lang-next` into `main` (`atmos` #205, the author: "migrar tudo de lang-next -> main"), over lang main `7602b75`; then #22 (`step.pre(dt)`/`step.pos`) | merged (2026-12-09); #22: the author chose (a): the compatible path (step as pre, sleep returns 0, pre emits the time) until the language has a time scale (atmos-clock); no one-frame lag for SNKRX |
-| 46 | Keypad keys and `code` (`atmos-envs` #23, the author): only `key`, meaning first and place second (`:1.Keypad`, `:Return.Keypad`, `:End.Keypad`); no `code` | done (2026-12-10), `e56628f` |
+| 46 | Keys (`atmos-envs` #23, the author, revised): `char`, `key`, `keypad`, `raw`; no `code` (replaces `e56628f`) | done (2026-12-10) |
 
 ## A. Decisions waiting for the author
 
