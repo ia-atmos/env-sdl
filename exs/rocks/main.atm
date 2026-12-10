@@ -7,7 +7,7 @@
 ;;
 ;; The test of the repository (`tst/run.sh rocks`) runs it with no screen:
 ;; env: SDL_ATM_FRAMES=320:16
-;; env: SDL_ATM_KEYS="5:dn:Return,20:dn:Left Shift,21:up:Left Shift,40:dn:D,90:up:D"
+;; env: SDL_ATM_KEYS="5:dn:Enter,20:dn:Shift.Left,21:up:Shift.Left,40:dn:d,90:up:d"
 ;; env: SDL_ATM_SHOT=100:../../tst/out/rocks-100.png,310:../../tst/out/rocks-310.png
 ;; args: 1
 ;;

@@ -49,7 +49,7 @@ The images and sounds have their own authors: see `imgs/CREDITS` and
 - `import` with the value of the module, as `require`, and functions of the environment instead of
   the methods of the Lua bindings: `sdl.part(tex, sx,sy,sw,sh, x,y)` for
   `REN::copy(tex, crop, rect)`.
-- The events have their own tags: `:key.dn [key=:Return]` for
+- The events have their own tags: `:key.dn [key=:Enter]` for
   `:sdl [type=SDL.event.KeyDown, name='Return']`.
 - Textures are pinned to their tasks, which releases them when the task
   ends.
@@ -59,7 +59,7 @@ The images and sounds have their own authors: see `imgs/CREDITS` and
 ```
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SDL_ATM_FRAMES=320:16 \
-SDL_ATM_KEYS="5:dn:Return,20:dn:Shift.Left,21:up:Shift.Left" \
+SDL_ATM_KEYS="5:dn:Enter,20:dn:Shift.Left,21:up:Shift.Left" \
 SDL_ATM_SHOT="100:/tmp/battle.png,310:/tmp/score.png" \
 atmos main
 ```

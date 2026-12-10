@@ -132,34 +132,33 @@ The events:
 | Event | Fields | When |
 |---|---|---|
 | `:quit` | | the window was closed; the program terminates |
-| `:key.dn` | `key` | a key was pressed |
-| `:key.up` | `key` | a key was released |
+| `:key.dn` | `char`, `key`, `keypad` | a key was pressed |
+| `:key.up` | `char`, `key`, `keypad` | a key was released |
 | `:mouse.motion` | `x`, `y` | the mouse moved |
 | `:mouse.button.dn` | `x`, `y`, `button` | a button was pressed |
 | `:mouse.button.up` | `x`, `y`, `button` | a button was released |
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- `key` is the name of the key, a tag: the meaning first and the place
-  second (atmos-envs#21, #23), so that `e.key ?? :1` and `e.key ?? :Shift`
-  ask the meaning:
-  - most keys: SDL's name (`:A`, `:Return`, `:Space`, `:F1`, `:1`);
-  - the modifiers: `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`,
-    `:Meta.*` (the GUI keys);
-  - the keypad: `:1.Keypad`, `:Return.Keypad`, `:Plus.Keypad`; with
-    NumLock off, what the key does: `:End.Keypad`, `:Up.Keypad`, ...
-    (the test mode has NumLock on);
-  - a symbol: the word of SDL's constant for it (`-` is `:Minus`, `=`
-    `:Equals`, `[` `:LeftBracket`, `]` `:RightBracket`, `\`
-    `:Backslash`, `#` `:Hash`, `;` `:Semicolon`, `'` `:Apostrophe`,
-    `` ` `` `:Grave`, `,` `:Comma`, `.` `:Period`, `/` `:Slash`, `*`
-    `:Multiply`, `+` `:Plus`, ...);
-  - other names with spaces or `/`: with none (`Clear / Again` is
-    `:ClearAgain`); `AC X` is `:X.AC`;
-  - a key that a layout names by a character that is not plain (as
-    `É`) is named by its place on a US keyboard.
-  There is no `code`: a game binds by meaning. `sdl.key`, `sdl.test.key`
-  and `SDL_ATM_KEYS` take the tag or the name of SDL.
+- A key gives three fields (atmos-envs#23, common to all environments):
+  - `char`: the byte of a printable ASCII key, lowercase (`'a'`, `'1'`,
+    `'-'`, `' '`); `nil` otherwise;
+  - `key`: a tag, for the keys with no char, and for Enter, Space and
+    Tab, which set both (`'\n'` and `:Enter`, `' '` and `:Space`,
+    `'\t'` and `:Tab`): `:Escape`, `:Backspace`, `:Delete`, `:Insert`,
+    `:Home`, `:End`, `:Menu`, `:PrintScreen`, `:Pause`, `:Page.Up`,
+    `:Page.Down`, `:Arrow.Left` (`.Right`, `.Up`, `.Down`),
+    `:Lock.Caps` (`.Scroll`, `.Num`), `:Function.N`, and the modifiers
+    `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` (the
+    GUI keys); another key keeps SDL's name, if plain;
+  - `keypad`: `true` for a key of the keypad, else `nil`; with NumLock
+    off, a key of the keypad gives its key of navigation (`:End`,
+    `:Arrow.Left`, ...). The test mode has NumLock on.
+  A key that is not ASCII (as `ç`) sets neither field. A program takes
+  `e.key || e.char` for one value of either.
+  `sdl.key`, `sdl.test.key` and `SDL_ATM_KEYS` take a char (`'a'`; in a
+  script, one character), a tag (`:Enter`, `:Shift.Left`), or SDL's
+  name (`"Keypad 1"`).
 - `button`: `:left`, `:middle`, `:right`, or the number of another
   button.
 - The position is in the size the program draws in: with a logical size
@@ -172,7 +171,7 @@ The events:
 
 ```
 loop e on :key.dn {
-    print(e.key, e.key ?? :1)    ;; :1.Keypad, true
+    print(e.char, e.key, e.keypad)  ;; 49, nil, true (the keypad's 1)
 }
 await :mouse.button.dn [button=:right]
 ```
@@ -285,7 +284,7 @@ sdl.music_play(mus)         ;; until the block of `mus` ends
 
 | Function | |
 |---|---|
-| `sdl.key(name)` | whether a key is pressed, by its tag (as in the events) or SDL's name; a meaning is any key under it (`:Shift` either Shift, `:1` either 1) |
+| `sdl.key(name)` | whether a key is pressed, by its char (`'a'`; either `'1'`), its tag (`:Enter`; `:Shift` either Shift, `:Arrow` any arrow), or SDL's name |
 | `sdl.mouse()` | the last position of the mouse |
 | `sdl.clock(f)` | the clock of Atmos goes `f` times as fast as the frames (default 1; 0 stops it), carrying the remainder to the next frame; the time of `:frame` is not affected |
 | `sdl.frame()` | the number of the current frame, from 1 |
@@ -294,7 +293,7 @@ sdl.music_play(mus)         ;; until the block of `mus` ends
 ```
 sdl.clock(0)                ;; pauses what awaits the clock
 loop e on :frame {          ;; and goes on with the frames
-    if sdl.key(:Left) {
+    if sdl.key(:Arrow.Left) {
         set x = x - 1
     }
 }

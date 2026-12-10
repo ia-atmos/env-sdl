@@ -1,5 +1,5 @@
-2	:dn	:A
-2	:dn	:Left
+2	:dn	97	nil
+2	:dn	nil	:Arrow.Left
 2	:left
-3	:up	:A
-5	:up	:Left
+3	:up	97	nil
+5	:up	nil	:Arrow.Left

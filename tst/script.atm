@@ -5,9 +5,9 @@ sdl.window [title="script", width=20, height=20]
 
 spawn {
     loop e on :key.up {
-        print(sdl.frame(), :up, e.key)
+        print(sdl.frame(), :up, e.char, e.key)
     }
 }
 loop e on :key.dn {
-    print(sdl.frame(), :dn, e.key)
+    print(sdl.frame(), :dn, e.char, e.key)
 }

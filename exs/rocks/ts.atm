@@ -116,14 +116,15 @@ task Ship (V, shots) {
     spawn {
         par {
             loop e on :key.dn {
-                match e.key {
+                val k = e.key || e.char     ;; a tag, or a char
+                match k {
                     V.ctl.shot   => spawn @shots Shot(V.shot, [x=rect.x+(rect.w/2),y=rect.y+(rect.h/2)], vel.y)
                     V.ctl.move.l => set acc.x = -W/SHIP_ACC_DIV
                     V.ctl.move.r => set acc.x =  W/SHIP_ACC_DIV
                     V.ctl.move.u => set acc.y = -H/SHIP_ACC_DIV
                     V.ctl.move.d => set acc.y =  H/SHIP_ACC_DIV
                 }
-                set key = e.key
+                set key = k
             }
         } with {
             loop on :key.up {

@@ -11,12 +11,12 @@ test {
     pin mus = sdl.music("../exs/rocks/snds/start.wav")
     print(:sound, type(snd), sdl.play(snd), type(mus))
 
-    sdl.test.key(:A, true)
+    sdl.test.key('a', true)
     sdl.test.mouse(3, 2)
-    print(:key, sdl.key(:A), sdl.key(:B))
+    print(:key, sdl.key('a'), sdl.key('b'))
     print(:mouse, sdl.mouse())
-    sdl.test.key(:A, false)
-    print(:key, sdl.key(:A))
+    sdl.test.key('a', false)
+    print(:key, sdl.key('a'))
 
     spawn {
         loop on :draw {

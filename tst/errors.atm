@@ -16,10 +16,10 @@ pin fnt = sdl.font("res/tiny.ttf", 8)
 pin img = sdl.image("res/quad.png")
 try(\{ sdl.window [title="again"] })
 
-try(\{ sdl.key('A') })               ;; 'A' is the integer 65
+try(\{ sdl.key(1.5) })               ;; a char is a printable byte
 try(\{ sdl.key(:Abc) })
 try(\{ sdl.key(nil) })
-try(\{ sdl.test.key(65, true) })
+try(\{ sdl.test.key(200, true) })
 try(\{ sdl.image(:x) })
 try(\{ sdl.font(nil, 8) })
 try(\{ sdl.sound(1) })
@@ -48,4 +48,4 @@ try(\{ sdl.music_play(nil) })
 try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF) })
 sdl.part(img, 0,0,1,1, 0,0)             ;; alpha: nil is 255
 sdl.draw_ex(img, 0,0,1,1, 0,0,1,1)      ;; angle, flip, rgba, blend: nil
-print(:ok, sdl.key(:A), sdl.key("A"))
+print(:ok, sdl.key('a'), sdl.key('A'))

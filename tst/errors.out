@@ -4,10 +4,10 @@ false	invalid logical : expected [w, h] of numbers : got table
 false	invalid passes : expected at most 7 : got more
 false	invalid pass : expected tag : got "x"
 false	invalid window : already open
-false	invalid key : expected tag : got number
+false	invalid key : expected a printable ASCII char : got number
 false	invalid key : unknown key : :Abc
-false	invalid key : expected tag : got nil
-false	invalid key : expected tag : got number
+false	invalid key : expected char or tag : got nil
+false	invalid key : expected a printable ASCII char : got number
 false	invalid path : expected bytes : got :x
 false	invalid path : expected bytes : got nil
 false	invalid path : expected bytes : got number

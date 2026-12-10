@@ -1,12 +1,12 @@
 ;; A frame: the input, `:frame` with its number and its time, the
 ;; time, and then `:draw`.
-;; env: SDL_ATM_FRAMES=3:20 SDL_ATM_KEYS=2:dn:A
+;; env: SDL_ATM_FRAMES=3:20 SDL_ATM_KEYS=2:dn:a
 
 sdl.window [title="frame", width=20, height=20]
 
 spawn {
     loop e on :key.dn {
-        print(:key, e.key)
+        print(:key, e.char)
     }
 }
 spawn {

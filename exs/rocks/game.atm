@@ -56,7 +56,7 @@ task Game (seed) {
     ;;;
     loop {
         ;; ENTER-TO-START
-        watching :key.dn [key=:Return] {
+        watching :key.dn [key=:Enter] {
             ;;;
             ;; Spawns the blinking message, and awaits a :Return press.
             ;;;
@@ -85,7 +85,7 @@ task Game (seed) {
         ;;  * awaits 'P' to unmute the battle
         spawn {
             loop {
-                await :key.dn [key=:P]
+                await :key.dn [char='p']
                 mute b(true)
                 spawn {
                     pin tex = sdl.image("imgs/pause.png") --> assert
@@ -95,7 +95,7 @@ task Game (seed) {
                         sdl.draw(tex, pt.x - (w/2), pt.y - (h/2))
                     }
                 }
-                await :key.dn [key=:P]
+                await :key.dn [char='p']
                 mute b(false)
             }
         }
