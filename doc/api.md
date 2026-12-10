@@ -132,15 +132,15 @@ The events:
 | Event | Fields | When |
 |---|---|---|
 | `:quit` | | the window was closed; the program terminates |
-| `:key.dn` | `char`, `key`, `keypad` | a key was pressed |
-| `:key.up` | `char`, `key`, `keypad` | a key was released |
+| `:key.dn` | `char`, `key`, `keypad`, `raw` | a key was pressed |
+| `:key.up` | `char`, `key`, `keypad`, `raw` | a key was released |
 | `:mouse.motion` | `x`, `y` | the mouse moved |
 | `:mouse.button.dn` | `x`, `y`, `button` | a button was pressed |
 | `:mouse.button.up` | `x`, `y`, `button` | a button was released |
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- A key gives three fields (atmos-envs#23, common to all environments):
+- A key gives four fields (atmos-envs#23, common to all environments):
   - `char`: the byte of a printable ASCII key, lowercase (`'a'`, `'1'`,
     `'-'`, `' '`); `nil` otherwise;
   - `key`: a tag, for the keys with no char, and for Enter, Space and
@@ -154,7 +154,9 @@ The events:
   - `keypad`: `true` for a key of the keypad, else `nil`; with NumLock
     off, a key of the keypad gives its key of navigation (`:End`,
     `:Arrow.Left`, ...). The test mode has NumLock on.
-  A key that is not ASCII (as `ç`) sets neither field. A program takes
+  - `raw`: the code of SDL for the key (its keycode), always set, not
+    portable: it covers the keys that are not ASCII.
+  A key that is not ASCII (as `ç`) sets neither `char` nor `key`. A program takes
   `e.key || e.char` for one value of either.
   `sdl.key`, `sdl.test.key` and `SDL_ATM_KEYS` take a char (`'a'`; in a
   script, one character), a tag (`:Enter`, `:Shift.Left`), or SDL's
