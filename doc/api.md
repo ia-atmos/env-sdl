@@ -146,6 +146,17 @@ The events:
   keys), so that `e.key ?? :Shift` asks the kind; and `code` the name of its
   scancode, a tag too: the key at that place of a US
   keyboard. They differ on other layouts.
+- The names of the keys: a tag has a plain name (letters, digits, `_`
+  and `.`), and the names of SDL that are not are given so: a modifier
+  as above; `Keypad X` and `AC X` as `:Keypad.X` and `:AC.X`; a symbol
+  as the word of SDL's constant for it (`-` is `:Minus`, `=` `:Equals`,
+  `[` `:LeftBracket`, `]` `:RightBracket`, `\` `:Backslash`, `#`
+  `:Hash`, `;` `:Semicolon`, `'` `:Apostrophe`, `` ` `` `:Grave`, `,`
+  `:Comma`, `.` `:Period`, `/` `:Slash`, `*` `:Multiply`, `+` `:Plus`,
+  and so on: `:Keypad.Enter`, `:Keypad.1`, `:Keypad.Plus`); any other
+  name with no spaces and no `/` (`Clear / Again` is `:ClearAgain`). The
+  digits stay `:0` to `:9`. `sdl.key`, `sdl.test.key` and `SDL_ATM_KEYS`
+  take either the plain name or the name of SDL.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
   button.
 - The position is in the size the program draws in: with a logical size
