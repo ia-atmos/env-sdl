@@ -1,13 +1,17 @@
-;; A key whose name in SDL is not a plain name gets one: a symbol as the
-;; word of SDL's constant (Minus), Keypad.X and AC.X, no spaces; a script
-;; and sdl.key take either form.
-;; env: SDL_ATM_FRAMES=3:16 SDL_ATM_KEYS="2:dn:-,2:dn:Keypad Enter,2:dn:Keypad.1,2:dn:1,2:dn:PageUp,2:dn:Period,2:dn:Keypad +"
+;; The name of a key is a tag, the meaning first and the place second:
+;; :1 and :1.Keypad, :Return.Keypad; a symbol is the word of SDL's
+;; constant (Minus, Plus); a script and sdl.key take the tag or SDL's
+;; name; sdl.key(:1) is either 1. (The test mode has NumLock on.)
+;; env: SDL_ATM_FRAMES=3:16 SDL_ATM_KEYS="2:dn:-,2:dn:Keypad Enter,2:dn:1.Keypad,2:dn:PageUp,2:dn:Period,2:dn:Keypad +"
 
 sdl.window [title="keynames", width=8, height=4]
 spawn {
     loop e on :key.dn {
-        print(:dn, e.key, e.code)
+        print(:dn, e.key, e.key ?? :1, e.key ?? :Return)
     }
 }
 await :frame -> filter \{ it.n == 3 }
-print(:key, sdl.key(:Minus), sdl.key(:Keypad.Enter), sdl.key("Keypad Enter"), sdl.key(:Keypad.Plus), sdl.key(:Period), sdl.key(:1))
+print(:key, sdl.key(:Minus), sdl.key(:Return.Keypad), sdl.key("Keypad Enter"), sdl.key(:Plus.Keypad), sdl.key(:Period), sdl.key(:1), sdl.key(:1.Keypad), sdl.key(:Return))
+sdl.test.key(:1.Keypad, false)
+sdl.test.key(:1, true)
+print(:top, sdl.key(:1), sdl.key(:1.Keypad))

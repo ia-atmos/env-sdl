@@ -132,31 +132,34 @@ The events:
 | Event | Fields | When |
 |---|---|---|
 | `:quit` | | the window was closed; the program terminates |
-| `:key.dn` | `key`, `code` | a key was pressed |
-| `:key.up` | `key`, `code` | a key was released |
+| `:key.dn` | `key` | a key was pressed |
+| `:key.up` | `key` | a key was released |
 | `:mouse.motion` | `x`, `y` | the mouse moved |
 | `:mouse.button.dn` | `x`, `y`, `button` | a button was pressed |
 | `:mouse.button.up` | `x`, `y`, `button` | a button was released |
 | `:frame` | `n`, `us` | once per frame |
 | `:draw` | | once per frame, with a window |
 
-- `key` is the name of the key as a tag, the name of SDL as it is
-  (`:A`, `:Return`, `:Space`), but a modifier is a hierarchical tag,
-  `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` (the GUI
-  keys), so that `e.key ?? :Shift` asks the kind; and `code` the name of its
-  scancode, a tag too: the key at that place of a US
-  keyboard. They differ on other layouts.
-- The names of the keys: a tag has a plain name (letters, digits, `_`
-  and `.`), and the names of SDL that are not are given so: a modifier
-  as above; `Keypad X` and `AC X` as `:Keypad.X` and `:AC.X`; a symbol
-  as the word of SDL's constant for it (`-` is `:Minus`, `=` `:Equals`,
-  `[` `:LeftBracket`, `]` `:RightBracket`, `\` `:Backslash`, `#`
-  `:Hash`, `;` `:Semicolon`, `'` `:Apostrophe`, `` ` `` `:Grave`, `,`
-  `:Comma`, `.` `:Period`, `/` `:Slash`, `*` `:Multiply`, `+` `:Plus`,
-  and so on: `:Keypad.Enter`, `:Keypad.1`, `:Keypad.Plus`); any other
-  name with no spaces and no `/` (`Clear / Again` is `:ClearAgain`). The
-  digits stay `:0` to `:9`. `sdl.key`, `sdl.test.key` and `SDL_ATM_KEYS`
-  take either the plain name or the name of SDL.
+- `key` is the name of the key, a tag: the meaning first and the place
+  second (atmos-envs#21, #23), so that `e.key ?? :1` and `e.key ?? :Shift`
+  ask the meaning:
+  - most keys: SDL's name (`:A`, `:Return`, `:Space`, `:F1`, `:1`);
+  - the modifiers: `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`,
+    `:Meta.*` (the GUI keys);
+  - the keypad: `:1.Keypad`, `:Return.Keypad`, `:Plus.Keypad`; with
+    NumLock off, what the key does: `:End.Keypad`, `:Up.Keypad`, ...
+    (the test mode has NumLock on);
+  - a symbol: the word of SDL's constant for it (`-` is `:Minus`, `=`
+    `:Equals`, `[` `:LeftBracket`, `]` `:RightBracket`, `\`
+    `:Backslash`, `#` `:Hash`, `;` `:Semicolon`, `'` `:Apostrophe`,
+    `` ` `` `:Grave`, `,` `:Comma`, `.` `:Period`, `/` `:Slash`, `*`
+    `:Multiply`, `+` `:Plus`, ...);
+  - other names with spaces or `/`: with none (`Clear / Again` is
+    `:ClearAgain`); `AC X` is `:X.AC`;
+  - a key that a layout names by a character that is not plain (as
+    `É`) is named by its place on a US keyboard.
+  There is no `code`: a game binds by meaning. `sdl.key`, `sdl.test.key`
+  and `SDL_ATM_KEYS` take the tag or the name of SDL.
 - `button`: `:left`, `:middle`, `:right`, or the number of another
   button.
 - The position is in the size the program draws in: with a logical size
@@ -169,7 +172,7 @@ The events:
 
 ```
 loop e on :key.dn {
-    print(e.key, e.code)
+    print(e.key, e.key ?? :1)    ;; :1.Keypad, true
 }
 await :mouse.button.dn [button=:right]
 ```
@@ -282,7 +285,7 @@ sdl.music_play(mus)         ;; until the block of `mus` ends
 
 | Function | |
 |---|---|
-| `sdl.key(name)` | whether a key is pressed, by the name of the key or of its scancode (a tag, as in the events, or a string); a kind of modifier (`:Ctrl`, `:Shift`, `:Alt`, `:Meta`) is either of the two |
+| `sdl.key(name)` | whether a key is pressed, by its tag (as in the events) or SDL's name; a meaning is any key under it (`:Shift` either Shift, `:1` either 1) |
 | `sdl.mouse()` | the last position of the mouse |
 | `sdl.clock(f)` | the clock of Atmos goes `f` times as fast as the frames (default 1; 0 stops it), carrying the remainder to the next frame; the time of `:frame` is not affected |
 | `sdl.frame()` | the number of the current frame, from 1 |

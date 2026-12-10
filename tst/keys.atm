@@ -11,12 +11,12 @@ spawn {
 }
 spawn {
     loop e on :key.dn {
-        print(frame, :dn, e.key, e.code)
+        print(frame, :dn, e.key)
     }
 }
 spawn {
     loop e on :key.up {
-        print(frame, :up, e.key, e.code)
+        print(frame, :up, e.key)
     }
 }
 await :key.dn [key=:Left]

@@ -1,8 +1,8 @@
-:dn	:Minus	:Minus
-:dn	:Keypad.Enter	:Keypad.Enter
-:dn	:Keypad.1	:Keypad.1
-:dn	:1	:1
-:dn	:PageUp	:PageUp
-:dn	:Period	:Period
-:dn	:Keypad.Plus	:Keypad.Plus
-:key	true	true	true	true	true	true
+:dn	:Minus	false	false
+:dn	:Return.Keypad	false	true
+:dn	:1.Keypad	true	false
+:dn	:PageUp	false	false
+:dn	:Period	false	false
+:dn	:Plus.Keypad	false	false
+:key	true	true	true	true	true	true	true	true
+:top	true	false
