@@ -100,7 +100,10 @@ A slice of bytes (`s@(1, #)`) or dead bytes have no text for C: as a
 name, a path, a text, or a title, they are an error of the runtime
 (`invalid text : expected bytes : got slice.bytes`); a copy
 (`data.copy(s@(1, #))`) is bytes. Colors are numbers `0xRRGGBBAA`.
-Positions and sizes are numbers, truncated to integers.
+Positions and sizes are numbers. With the renderer, the place where an
+image or a shape is drawn takes fractions (SDL's F functions); the part
+of an image (`sx, sy, sw, sh`) is in whole pixels. The software path
+draws in whole pixels, and truncates.
 
 ## The frame and the events
 
@@ -189,6 +192,9 @@ sdl.window [title=, width=, height=, logical=[w,h], fps=, fixed=,
 Opens the window. With no window, there is no `:draw`.
 
 - `title`, `width`, `height`: default `"Atmos"`, 640, 480.
+- `filter`: how a texture is scaled, `:nearest` (default) or `:linear`;
+  of the images (unless an image says its own) and, in the software
+  path, of the screen.
 - `logical`: the size that the program draws in, scaled to the window.
 - `fps`: the cap of frames per second, less the time spent in the frame
   (default 60; 0, no cap: frames as fast as they go). The time of a
@@ -223,12 +229,14 @@ test mode, the window keeps its size.
 
 | Function | |
 |---|---|
-| `sdl.image(path [,keep])` | an image from a file, or `nil` |
+| `sdl.image(path [,opts])` | an image from a file, or `nil`; `opts`: `[keep=, filter=]` (`filter`: `:nearest` or `:linear`, default the window's) |
 | `sdl.size(img)` | its width and its height |
 | `sdl.draw(img, x, y)` | the whole image at a position |
 | `sdl.part(img, sx,sy,sw,sh, x,y [,alpha])` | a part of an image at a position, with an alpha from 0 to 255 (default 255) |
 | `sdl.scale(img, sx,sy,sw,sh, x,y,w,h [,alpha])` | a part of an image into a rectangle of another size |
 | `sdl.draw_ex(img, sx,sy,sw,sh, x,y,w,h [,angle [,flip [,rgba [,blend]]]])` | a part of an image into a rectangle, rotated by `angle` degrees (default 0; clockwise, around its center), flipped (`:h`, `:v`, `:hv`), with its color and alpha modulated by `rgba` (default `0xFFFFFFFF`), and a blend mode (`:blend` default, `:add`, `:mod`, `:none`); in the software path, no rotation and no flips |
+| `sdl.geometry(img, verts [,idx])` | triangles of an image (or of colors, `img` nil) in one call (`SDL_RenderGeometry`): `verts`, 5 numbers per vertex, `x, y, rgba, u, v` (`u, v` in pixels of the image); `idx`, the vertices of each triangle, 3 per triangle (default: in order); nothing in the software path |
+| `sdl.tiles(img, frames, map, cols, tw, th, x, y)` | a tilemap in one call: `map`, the ids row by row, `cols` per row; `frames`, the part `[sx,sy,sw,sh]` of each id; tiles of `tw` x `th` from `x, y`; id 0 and the tiles out of the screen are skipped |
 | `sdl.fill(rgba, x,y,w,h)` | a filled rectangle, blended |
 | `sdl.rect(rgba, x,y,w,h)` | the outline of a rectangle |
 | `sdl.line(rgba, x1,y1,x2,y2)` | a line |
@@ -385,7 +393,7 @@ private to it.
 | `SDL_Renderer* sdl_ren(void)` | the renderer, or `NULL` |
 | `SDL_Surface* sdl_scr(void)` | the screen surface in the software path, or `NULL` |
 | `void sdl_size(int* w, int* h)` | the size the program draws in |
-| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless kept, `sdl.image(path, true)`) |
+| `SDL_Surface* sdl_sfc(AVal img)` | the pixels of an image, or `NULL`; in the software path, as the environment blits them (converted to ARGB8888 unless kept, `sdl.image(path, [keep=true])`) |
 | `SDL_Texture* sdl_tex(AVal img)` | the texture of an image (made at its first use), or `NULL` |
 | `AVal sdl_new_image(SDL_Surface* sfc)` | an image that owns `sfc` (kept: in its own format) |
 | `void sdl_on_flush(void (*f)(int render))` | `f` runs at each frame, after the passes of drawing and before the screenshot and the present; `render` is 0 in a frame of the test mode that has no screenshot (unless `SDL_ATM_RENDER`) |

@@ -5,7 +5,7 @@
 sdl.window [title="keep", width=4, height=2, software=true]
 
 pin cvt = sdl.image("res/alpha.png")
-pin kept = sdl.image("res/alpha.png", true)
+pin kept = sdl.image("res/alpha.png", [keep=true])
 print(sdl.size(cvt), sdl.size(kept))
 
 loop on :draw {

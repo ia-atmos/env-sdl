@@ -9,6 +9,7 @@ func try (f) {
 try(\{ sdl.window [title=:t] })
 try(\{ sdl.window [width="x"] })
 try(\{ sdl.window [logical=[8]] })
+try(\{ sdl.window [filter=:blur] })
 try(\{ sdl.window [passes=[:a,:b,:c,:d,:e,:f,:g,:h]] })
 try(\{ sdl.window [passes=[:draw, "x"]] })
 sdl.window [title="errors", width=8, height=4, widht=320]   ;; an unknown field: not an error
@@ -45,6 +46,12 @@ try(\{ sdl.draw(fnt, 0, 0) })
 try(\{ sdl.size(:img) })
 try(\{ sdl.play(img) })
 try(\{ sdl.music_play(nil) })
+try(\{ sdl.geometry(nil, [0,0,0xFF]) })           ;; 5 numbers per vertex
+try(\{ sdl.geometry(nil, [0,0,0,0,0], [0,1,2]) })  ;; a vertex that is not there
+try(\{ sdl.tiles(img, [nil], [1], 1, 1, 1, 0, 0) }) ;; no frame for the id
+try(\{ sdl.tiles(img, [], [1], 0, 1, 1, 0, 0) })    ;; cols
+try(\{ sdl.image("res/quad.png", true) })           ;; options are a table
+try(\{ sdl.image("res/quad.png", [filter=:blur]) })
 try(\{ sdl.text(nil, "t", 0, 0, 0xFFFFFFFF) })
 sdl.part(img, 0,0,1,1, 0,0)             ;; alpha: nil is 255
 sdl.draw_ex(img, 0,0,1,1, 0,0,1,1)      ;; angle, flip, rgba, blend: nil

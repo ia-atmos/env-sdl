@@ -1,6 +1,7 @@
 false	invalid title : expected bytes : got :t
 false	invalid width : expected number : got "x"
 false	invalid logical : expected [w, h] of numbers : got table
+false	invalid filter : expected :nearest or :linear : got :blur
 false	invalid passes : expected at most 7 : got more
 false	invalid pass : expected tag : got "x"
 false	invalid window : already open
@@ -31,5 +32,11 @@ false	invalid image : expected image : got native
 false	invalid image : expected image : got :img
 false	invalid sound : expected sound : got native
 false	invalid music : expected music : got nil
+false	invalid vertices : expected numbers, 5 per vertex (x, y, rgba, u, v)
+false	invalid indices : 1 is not a vertex (0 to 0)
+false	invalid frames : no [sx, sy, sw, sh] for the id 1
+false	invalid cols : expected a number > 0 : got 0
+false	invalid options : expected [keep=, filter=] : got boolean
+false	invalid filter : expected :nearest or :linear : got :blur
 false	invalid font : expected font : got nil
 :ok	false	false
