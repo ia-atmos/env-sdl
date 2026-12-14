@@ -150,14 +150,15 @@ The events:
     `:Page.Down`, `:Arrow.Left` (`.Right`, `.Up`, `.Down`),
     `:Lock.Caps` (`.Scroll`, `.Num`), `:Function.N`, and the modifiers
     `:Ctrl.Left`, `:Ctrl.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` (the
-    GUI keys); another key keeps SDL's name, if plain;
+    GUI keys); another key keeps SDL's name, if plain; a key with a
+    char and no tag has its char as `key` too (`'a'`), so that `key` is
+    always set but for keys that are not ASCII;
   - `keypad`: `true` for a key of the keypad, else `nil`; with NumLock
     off, a key of the keypad gives its key of navigation (`:End`,
     `:Arrow.Left`, ...). The test mode has NumLock on.
   - `raw`: the code of SDL for the key (its keycode), always set, not
     portable: it covers the keys that are not ASCII.
-  A key that is not ASCII (as `ç`) sets neither `char` nor `key`. A program takes
-  `e.key || e.char` for one value of either.
+  A key that is not ASCII (as `ç`) sets neither `char` nor `key`.
   `sdl.key`, `sdl.test.key` and `SDL_ATM_KEYS` take a char (`'a'`; in a
   script, one character), a tag (`:Enter`, `:Shift.Left`), or SDL's
   name (`"Keypad 1"`).

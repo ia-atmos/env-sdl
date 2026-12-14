@@ -1,8 +1,8 @@
-:dn	45	nil	nil	45
+:dn	45	45	nil	45
 :dn	10	:Enter	true	1073741912
-:dn	49	nil	true	1073741913
+:dn	49	49	true	1073741913
 :dn	nil	:Page.Up	nil	1073741899
-:dn	97	nil	nil	97
+:dn	97	97	nil	97
 :dn	32	:Space	nil	32
 :dn	nil	:Function.5	nil	1073741886
 :dn	nil	:Lock.Caps	nil	1073741881
