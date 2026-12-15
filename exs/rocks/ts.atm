@@ -13,18 +13,6 @@ val SHOT_COLOR      = 0xFFFF88FF
 val METEOR_FRAMES   = 6
 val METEOR_AWAIT    = 5000
 
-func between (min, v, max) {
-    ifs {
-        v < min => min
-        v > max => max
-        else    => v
-    }
-}
-
-func random_signal () {
-    if (math.random(0,2) == 1) => 1 => -1
-}
-
 ;; Simple "physics" to update Meteor/Shot `rect` position based on `vel` speed:
 ;;  * updates rect every 'step' frame
 ;;  * terminates when rect leaves the screen (checked after each step)
@@ -42,9 +30,9 @@ task Meteor () {
     pin tex = sdl.image("imgs/meteor.gif") --> assert
     val ww,h = sdl.size(tex)
 
-    val y_sig = random_signal()
+    val y_sig = math.random([1,-1])
 
-    val vx = (1 + (math.random(0,(W//5)+1))) * random_signal()
+    val vx = (1 + (math.random(0,(W//5)+1))) * math.random([1,-1])
     val vy = (1 + (math.random(0,(H//5)+1))) * y_sig
 
     val w = ww / METEOR_FRAMES
@@ -148,13 +136,13 @@ task Ship (V, shots) {
         } with {
             loop us on :clock {
                 val dt = us / 1s
-                set vel.x = between(-SHIP_VEL_MAX.x, vel.x+(acc.x*dt), SHIP_VEL_MAX.x)
-                set vel.y = between(-SHIP_VEL_MAX.y, vel.y+(acc.y*dt), SHIP_VEL_MAX.y)
+                set vel.x = math.clamp(vel.x+(acc.x*dt), -SHIP_VEL_MAX.x, SHIP_VEL_MAX.x)
+                set vel.y = math.clamp(vel.y+(acc.y*dt), -SHIP_VEL_MAX.y, SHIP_VEL_MAX.y)
 
                 val x = rect.x + (vel.x*dt)
                 val y = rect.y + (vel.y*dt)
-                set rect.x = between(V.lim.x1, x, V.lim.x2-w)
-                set rect.y = between(0, y, H-dy)
+                set rect.x = math.clamp(x, V.lim.x1, V.lim.x2-w)
+                set rect.y = math.clamp(y, 0, H-dy)
             }
         }
     }
