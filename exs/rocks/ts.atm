@@ -42,8 +42,10 @@ task Meteor () {
         x = math.random(0,W+1)
         y = if y_sig==1 => 0 => H
     }
-    set task.tag  = :M
-    set task.rect = rect
+    set pub = [
+        tag  = :M,
+        rect = rect,
+    ]
 
     par :any {
         val dt = math.random(1, METEOR_AWAIT+1)
@@ -71,8 +73,10 @@ task Meteor () {
 task Shot (V, pos, vy) {
     sdl.play(SND.shot)
     val rect = [ x=pos.x+((V.x*SHOT_DIM.w)/2), y=(pos.y-(SHOT_DIM.h/2)), w=SHOT_DIM.w, h=SHOT_DIM.h ]
-    set task.tag  = V.tag
-    set task.rect = rect
+    set pub = [
+        tag  = V.tag,
+        rect = rect,
+    ]
     par :any {
         await :collided
     } with {
@@ -90,8 +94,10 @@ task Ship (V, shots) {
     val vel = [x=0,y=0]
     val dy = h / SHIP_FRAMES
     val rect = [ x=V.pos.x-(w/2), y=V.pos.y-(dy/2), w=w, h=dy ]
-    set task.tag  = V.tag
-    set task.rect = rect
+    set pub = [
+        tag  = V.tag,
+        rect = rect,
+    ]
 
     var acc = [x=0,y=0]
     var key
@@ -154,7 +160,7 @@ task Ship (V, shots) {
         }
     }
 
-    return task.tag
+    return pub.tag
 }
 
 [Meteor=Meteor, Shot=Shot, Ship=Ship]

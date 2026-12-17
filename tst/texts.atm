@@ -35,7 +35,7 @@ all(sl)
 print(:copy, sdl.key(data.copy(sl)))
 
 task T () {
-    set task.name = "Left" ++ ""
+    set pub.name = "Left" ++ ""
     await false
 }
 pin g = []

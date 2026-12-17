@@ -6,7 +6,7 @@
 sdl.window [title="deadfont", width=8, height=4]
 
 task T () {
-    set task.font = sdl.font("res/tiny.ttf", 8)
+    set pub.font = sdl.font("res/tiny.ttf", 8)
     await false
 }
 pin g = []
