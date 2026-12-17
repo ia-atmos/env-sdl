@@ -35,13 +35,13 @@ all(sl)
 print(:copy, sdl.key(data.copy(sl)))
 
 task T () {
-    set pub = "Left" ++ ""
+    set task.name = "Left" ++ ""
     await false
 }
 pin g = []
 spawn {
     await :start
-    val s = g.t.pub         ;; bytes that the task owns
+    val s = g.t.name        ;; bytes that the task owns
     print(:live, sdl.key(s))
     await :go
     print(:dead, s ?? :dead.bytes)

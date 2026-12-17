@@ -6,13 +6,13 @@
 sdl.window [title="deadfont", width=8, height=4]
 
 task T () {
-    set pub = sdl.font("res/tiny.ttf", 8)
+    set task.font = sdl.font("res/tiny.ttf", 8)
     await false
 }
 pin g = []
 spawn {
     await :start
-    val f = g.t.pub
+    val f = g.t.font
     print(:live, sdl.text_size(f, "ab") > 0)
     await :go
     print(:dead, f ?? :dead)

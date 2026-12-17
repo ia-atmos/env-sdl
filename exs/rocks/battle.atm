@@ -58,7 +58,7 @@ task Battle () {
 
     ;; `s` becomes the tag of a collided ship within ships
 
-    val _, s = watching :any ships {     ;; GAMEPLAY
+    val _, _, s = watching :any ships {  ;; GAMEPLAY: ok, the ship, its tag
         ;;;
         ;; Runs the gameplay until one of the two ships is destroyed:
         ;;  - Spawns new meteors periodically.
@@ -91,13 +91,13 @@ task Battle () {
                     loop _,t2 in objs {
                         val no = (
                             (t1 == t2) ||
-                            ((t1.pub.tag==:R) && (t2.pub.tag==:r)) ||
-                            ((t1.pub.tag==:r) && (t2.pub.tag==:R)) ||
-                            ((t1.pub.tag==:L) && (t2.pub.tag==:l)) ||
-                            ((t1.pub.tag==:l) && (t2.pub.tag==:L)) ||
-                            ((t1.pub.tag==:M) && (t2.pub.tag==:M))
+                            ((t1.tag==:R) && (t2.tag==:r)) ||
+                            ((t1.tag==:r) && (t2.tag==:R)) ||
+                            ((t1.tag==:L) && (t2.tag==:l)) ||
+                            ((t1.tag==:l) && (t2.tag==:L)) ||
+                            ((t1.tag==:M) && (t2.tag==:M))
                         )
-                        if (!no) && base.rect_vs_rect(t1.pub.rect, t2.pub.rect) {
+                        if (!no) && base.rect_vs_rect(t1.rect, t2.rect) {
                             emit @t1 :collided ;; will terminate t1
                             emit @t2 :collided ;; will terminate t2
                         }
