@@ -13,9 +13,7 @@ spawn {
 spawn {
     loop us on :clock {
         print(:clock, us * (1000000 // 1s))
-        if frames >= 2 {
-            break
-        }
+        until frames >= 2
     }
 }
 await 250ms
