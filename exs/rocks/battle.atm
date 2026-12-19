@@ -8,7 +8,6 @@ val ts   = import "ts.atm"     ;; tasks of ships, shots, meteors
 
 val V = [
     l = [                           ;; left ship
-        tag = :L,
         pos = base.PP(10, 50),      ;; x,y initial position
         ctl = [                     ;; key controls
             move  = [ l='a', r='d', u='w', d='s'],
@@ -16,11 +15,10 @@ val V = [
             shot  = :Shift.Left,
         ],
         lim = [ x1=0, x2=base.W/2 ], ;; x limits (half of screen)
-        shot = [ tag=:l, x=1 ],     ;; shot tag, x direction
+        shot = [ tag=:L, x=1 ],     ;; shot tag (of the ship), x direction
         img = "imgs/ship-L.gif",    ;; ship image
     ],
     r = [
-        tag = :R,
         pos = base.PP(90, 50),
         ctl = [
             move = [ l=:Arrow.Left, r=:Arrow.Right, u=:Arrow.Up, d=:Arrow.Down ],
@@ -28,16 +26,15 @@ val V = [
             shot = :Shift.Right,
         ],
         lim = [ x1=base.W/2, x2=base.W ],
-        shot = [ tag=:r, x= -1 ],
+        shot = [ tag=:R, x= -1 ],
         img = "imgs/ship-R.gif",    ;; ship image
     ],
 ]
 
-;; Appends the tasks of a pool to a table.
 ;;;
 ;; Declares and spawns the game objects:
 ;;  - Meteors live in an unbounded pool of tasks and are spawned periodically.
-;;  - Ships live in a 2-size pool.
+;;  - Ships are two named tasks, tagged :L and :R.
 ;;  - Shots also live in pools, but one for each ship with only 3 slots.
 ;; Pools control the lifecycle of tasks by releasing them from memory
 ;; automatically on termination.
@@ -48,75 +45,58 @@ task Battle () {
     pin meteors = tasks()
 
     ;; holds all l/r shots (max of 3 simultaneous)
-    pin shots_l = tasks(3)
-    pin shots_r = tasks(3)
+    pin shots = [
+        L = tasks(3),
+        R = tasks(3),
+    ]
 
-    ;; holds l/r ships
-    pin ships = tasks(2)
-    spawn @ships ts.Ship(V.l, shots_l)
-    spawn @ships ts.Ship(V.r, shots_r)
+    ;; the l/r ships, with their tags
+    pin ships = [
+        L = spawn :L ts.Ship(V.l, shots.L),
+        R = spawn :R ts.Ship(V.r, shots.R),
+    ]
 
-    ;; `s` becomes the tag of a collided ship within ships
+    ;; METEORS: spawns new meteors in the game every period
+    spawn {
+        loop {
+            val dt = math.random(1000, 5001)
+            await (dt * 1ms)
+            spawn @meteors :M ts.Meteor()
+        }
+    }
 
-    val _, _, s = watching :any ships {  ;; GAMEPLAY: ok, the ship, its tag
-        ;;;
-        ;; Runs the gameplay until one of the two ships is destroyed:
-        ;;  - Spawns new meteors periodically.
-        ;;  - Checks collisions between all objects.
-        ;;;
-        par {                   ;; METEORS
-            ;; Spawns new meteros in the game every period:
-            loop {
-                val dt = math.random(1000, 5001)
-                await (dt * 1ms)
-                spawn @meteors ts.Meteor()
-            }
-        } with {
-            loop on :clock { ;; COLLISIONS
-                ;;;
-                ;; Checks collisions between objects:
-                ;;  1. Collects all references to ships, shots, and meteors.
-                ;;  2. Checks all pairs of colliding objects:
-                ;;      - ignores innocuous collisions
-                ;;  3. Signals colliding objects.
-                ;; A ship collision will eventually terminate the enclosing
-                ;; `watching`, also terminating the current battle.
-                ;;;
-
-                val objs = [] ++ ships ++ shots_l ++ shots_r ++ meteors
-
-                ;; check valid collisions within `objs` and emit 'collided'
-                ;; (ignore ship 'R'/'r' shot, ship 'L'/'l' shot, 'M'/'M' meteors)
-                loop _,t1 in objs {
-                    loop _,t2 in objs {
-                        val no = (
-                            (t1 == t2) ||
-                            ((t1.tag==:R) && (t2.tag==:r)) ||
-                            ((t1.tag==:r) && (t2.tag==:R)) ||
-                            ((t1.tag==:L) && (t2.tag==:l)) ||
-                            ((t1.tag==:l) && (t2.tag==:L)) ||
-                            ((t1.tag==:M) && (t2.tag==:M))
-                        )
-                        if (!no) && base.rect_vs_rect(t1.rect, t2.rect) {
-                            emit @t1 :collided ;; will terminate t1
-                            emit @t2 :collided ;; will terminate t2
-                        }
+    ;; COLLISIONS
+    ;;;
+    ;; Checks collisions between objects:
+    ;;  1. Collects all references to ships, shots, and meteors.
+    ;;  2. Checks all pairs of colliding objects of different tags (a
+    ;;     ship and its shots are of one tag, the meteors of another).
+    ;;  3. Signals colliding objects.
+    ;; A ship collision will eventually terminate the ship, also
+    ;; terminating the current battle.
+    ;;;
+    spawn {
+        loop on :clock {
+            val objs = [ships.L, ships.R] ++ shots.L ++ shots.R ++ meteors
+            loop _,t1 in objs {
+                loop _,t2 in objs {
+                    if (tag(t1) != tag(t2)) && base.rect_vs_rect(t1.rect, t2.rect) {
+                        emit @t1 :collided ;; will terminate t1
+                        emit @t2 :collided ;; will terminate t2
                     }
                 }
             }
         }
     }
 
+    ;; waits a dead ship: the other one wins, none on a tie
+    await <ships.L || ships.R>
     sdl.play(base.SND.explosion)
-
-    ;;;
-    ;; Returns the winner index to the main game loop:
-    ;;  - :R, if ship==:L is dead
-    ;;  - :L, if ship==:R is dead
-    ;;;
-    match s {
-        :L => :R
-        :R => :L
+    val l, r = (ships.L ?? ::done::, ships.R ?? ::done::)
+    ifs {
+        l && r => nil
+        l => :R
+        r => :L
     }
 }
 

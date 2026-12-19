@@ -87,7 +87,7 @@ task Game (seed) {
             loop {
                 await :key.dn [char='p']
                 mute b(true)
-                spawn {
+                watching :key.dn [char='p'] {
                     pin tex = sdl.image("imgs/pause.png") --> assert
                     val w, h = sdl.size(tex)
                     val pt = base.PP(50, 50)
@@ -95,17 +95,18 @@ task Game (seed) {
                         sdl.draw(tex, pt.x - (w/2), pt.y - (h/2))
                     }
                 }
-                await :key.dn [char='p']
                 mute b(false)
             }
         }
 
         ;; Battle terminates:
-        ;;  * awaits battle to return winner
+        ;;  * awaits battle to return winner (none on a tie)
         ;;  * increments winner points
         ;;  * awaits 1s before next battle
         val winner = await b
-        set points@winner += 1
+        if winner {
+            set points@winner += 1
+        }
         await 1s
 
         ;;;

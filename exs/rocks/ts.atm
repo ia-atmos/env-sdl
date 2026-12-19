@@ -42,10 +42,7 @@ task Meteor () {
         x = math.random(0,W+1)
         y = if y_sig==1 => 0 => H
     }
-    set pub = [
-        tag  = :M,
-        rect = rect,
-    ]
+    set pub.rect = rect
 
     par :any {
         val dt = math.random(1, METEOR_AWAIT+1)
@@ -71,12 +68,10 @@ task Meteor () {
 }
 
 task Shot (V, pos, vy) {
+    tag(pub, V.tag)                             ;; the tag of its ship
     sdl.play(SND.shot)
     val rect = [ x=pos.x+((V.x*SHOT_DIM.w)/2), y=(pos.y-(SHOT_DIM.h/2)), w=SHOT_DIM.w, h=SHOT_DIM.h ]
-    set pub = [
-        tag  = V.tag,
-        rect = rect,
-    ]
+    set pub.rect = rect
     par :any {
         await :collided
     } with {
@@ -88,49 +83,49 @@ task Shot (V, pos, vy) {
     }
 }
 
+;; A ship, spawned with its tag (:L or :R), which its shots also take.
 task Ship (V, shots) {
     pin tex = sdl.image(V.img) --> assert
     val w,h = sdl.size(tex)
     val vel = [x=0,y=0]
+    val acc = [x=0,y=0]
     val dy = h / SHIP_FRAMES
     val rect = [ x=V.pos.x-(w/2), y=V.pos.y-(dy/2), w=w, h=dy ]
-    set pub = [
-        tag  = V.tag,
-        rect = rect,
-    ]
+    set pub.rect = rect
+    var frame = 0                               ;; the image of the key held
 
-    var acc = [x=0,y=0]
-    var key
+    ;; a key of a move: its press, then its release
+    val task Key (k, ax, ay) {
+        loop {
+            await :key.dn [key=V.ctl.move@k]
+            set frame = V.ctl.frame@k
+            set acc.x = acc.x + ax
+            set acc.y = acc.y + ay
+            defer {
+                set frame = 0
+                set acc.x = acc.x - ax
+                set acc.y = acc.y - ay
+            }
+            await :key.up [key=V.ctl.move@k]
+        }
+    }
     spawn {
-        par {
-            loop e on :key.dn {
-                match e.key {
-                    V.ctl.shot   => spawn @shots Shot(V.shot, [x=rect.x+(rect.w/2),y=rect.y+(rect.h/2)], vel.y)
-                    V.ctl.move.l => set acc.x = -W/SHIP_ACC_DIV
-                    V.ctl.move.r => set acc.x =  W/SHIP_ACC_DIV
-                    V.ctl.move.u => set acc.y = -H/SHIP_ACC_DIV
-                    V.ctl.move.d => set acc.y =  H/SHIP_ACC_DIV
-                }
-                set key = e.key
-            }
-        } with {
-            loop on :key.up {
-                set key = nil
-                set acc = [x=0,y=0]
-            }
+        loop {                                  ;; the keys start again at a pause
+            spawn Key(:l, -W/SHIP_ACC_DIV, 0)
+            spawn Key(:r,  W/SHIP_ACC_DIV, 0)
+            spawn Key(:u,  0, -H/SHIP_ACC_DIV)
+            spawn Key(:d,  0,  H/SHIP_ACC_DIV)
+            await :mute [true]
         }
     }
 
     watching :collided {
         par {
+            loop on :key.dn [key=V.ctl.shot] {
+                spawn @shots Shot(V.shot, [x=rect.x+(rect.w/2),y=rect.y+(rect.h/2)], vel.y)
+            }
+        } with {
             loop on :draw {
-                val frame = match key {
-                    V.ctl.move.l => V.ctl.frame.l
-                    V.ctl.move.r => V.ctl.frame.r
-                    V.ctl.move.u => V.ctl.frame.u
-                    V.ctl.move.d => V.ctl.frame.d
-                    else => 0
-                }
                 sdl.part(tex, 0,frame*dy,rect.w,dy, rect.x,rect.y)
             }
         } with {
@@ -159,8 +154,6 @@ task Ship (V, shots) {
             }
         }
     }
-
-    return pub.tag
 }
 
 [Meteor=Meteor, Shot=Shot, Ship=Ship]
