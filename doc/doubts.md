@@ -63,3 +63,28 @@ read by the author at the end.
   `SDL_F.done` is the value the protocol asks of `step`; the others are
   lazy initializations and caches of SDL. The Atmos side of `env.atm` is
   the table `sdl` of functions, with no task and no state variable.
+
+## 6. The random draws of a meteor (IDIOMS `spawner-draws-random`)
+
+- What: `Meteor` draws its position and its speed itself; the idiom
+  draws them at the spawn and passes them.
+- Options: (a) keep; (b) draw them in `Battle` and pass a table.
+- Chosen: (a).
+- Why: SHOULD; the speeds depend on the screen, known in `ts.atm`, and
+  moving the draws risks their order under a fixed seed (the screenshots).
+
+## 7. The ships' table of rocks is not frozen (IDIOMS `pin-smallest-scope`)
+
+- What: `pin V = &[...]` in `battle.atm` raises "invalid constant :
+  mutable table at @pos": `base.PP(...)` returns a table.
+- Chosen: `pin V = [...]`, not frozen; `SHIP_VEL_MAX` and `SHOT_DIM` are
+  `pin X = &[...]`.
+- Why: the positions are computed once; making `PP` return a frozen
+  table would change a helper shared with the drawing of texts.
+
+## 8. The pause of rocks and the releases (IDIOMS `mute-lets-close`)
+
+- What: `mute b(true)` does not name `<!:key.up>`.
+- Chosen: kept, as env-pico's current rocks: the keys of a ship start
+  again at `:mute [true]` (their `defer` releases them), so a release
+  during the pause is not needed.

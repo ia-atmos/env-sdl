@@ -37,20 +37,20 @@ task Ship (V, shots) {
     var frame = 0                       ;; the image of the key held (data)
     val task Key (k, ax, ay) {
         loop {
-            await :key.dn [key=V.ctl.move@k]
+            await :key.dn &[key=V.ctl.move@k]
             ...                         ;; frame, acc
             defer { ... }               ;; frame = 0, acc back
-            await :key.up [key=V.ctl.move@k]
+            await :key.up &[key=V.ctl.move@k]
         }
     }
     spawn {
         loop {
             spawn Key(:l, ...) ; ... ; spawn Key(:d, ...)
-            await :mute [true]          ;; a release is not seen while muted
+            await :mute &[true]          ;; a release is not seen while muted
         }
     }
     watching :collided {
-        par { loop on :key.dn [key=V.ctl.shot] { spawn @shots Shot(...) } }
+        par { loop on :key.dn &[key=V.ctl.shot] { spawn @shots Shot(...) } }
         with { loop on :draw { ... frame ... } }
         with { loop us on :clock { ... } }
     }

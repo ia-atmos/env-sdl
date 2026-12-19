@@ -5,15 +5,13 @@ import math, os, to
 val base   = import "base.atm"    ;; size, helpers, font, sounds
 val battle = import "battle.atm"  ;; actual battle gameplay
 
-val W, H = base.W, base.H
-
 ;; START HERE
 
 task Game (seed) {
     sdl.window [
         title  = "The Battle of Ships",
-        width  = W,
-        height = H,
+        width  = base.W,
+        height = base.H,
     ]
     math.randomseed(to.number(seed) || os.time())
 
@@ -25,11 +23,11 @@ task Game (seed) {
         pin tex = sdl.image("imgs/bg.png") --> assert
         val w, h = sdl.size(tex)
         loop on :draw {
-            sdl.scale(tex, 0,0,w,h, 0,0,W,H)
+            sdl.scale(tex, 0,0,w,h, 0,0,base.W,base.H)
         }
     }
 
-    val points = [ L=0, R=0 ]
+    pin points = [ L=0, R=0 ]
 
     spawn {    ;; POINTS
         ;;;
@@ -56,7 +54,7 @@ task Game (seed) {
     ;;;
     loop {
         ;; ENTER-TO-START
-        watching :key.dn [key=:Enter] {
+        watching :key.dn &[key=:Enter] {
             ;;;
             ;; Spawns the blinking message, and awaits a :Return press.
             ;;;
@@ -85,9 +83,9 @@ task Game (seed) {
         ;;  * awaits 'P' to unmute the battle
         spawn {
             loop {
-                await :key.dn [char='p']
+                await :key.dn &[char='p']
                 mute b(true)
-                watching :key.dn [char='p'] {
+                watching :key.dn &[char='p'] {
                     pin tex = sdl.image("imgs/pause.png") --> assert
                     val w, h = sdl.size(tex)
                     val pt = base.PP(50, 50)

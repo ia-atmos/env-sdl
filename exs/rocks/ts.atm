@@ -3,15 +3,10 @@
 
 import math
 val base = import "base.atm"
-val W, H, SND = base.W, base.H, base.SND
 
-val SHIP_FRAMES     = 4
 val SHIP_ACC_DIV    = 10
-val SHIP_VEL_MAX    = [ x=W/2.5, y=H/2.5 ]
-val SHOT_DIM        = [ w=W/50, h=H/100 ]
-val SHOT_COLOR      = 0xFFFF88FF
-val METEOR_FRAMES   = 6
-val METEOR_AWAIT    = 5000
+pin SHIP_VEL_MAX    = &[ x=base.W/2.5, y=base.H/2.5 ]
+pin SHOT_DIM        = &[ w=base.W/50, h=base.H/100 ]
 
 ;; Simple "physics" to update Meteor/Shot `rect` position based on `vel` speed:
 ;;  * updates rect every 'step' frame
@@ -22,7 +17,7 @@ task Move_T (rect, vel) {
         val dt = us / 1s
         set rect.x = rect.x + (vel.x * dt)
         set rect.y = rect.y + (vel.y * dt)
-        until (rect.x < 0) || (rect.x > W) || (rect.y < 0) || (rect.y > H)
+        until (rect.x < 0) || (rect.x > base.W) || (rect.y < 0) || (rect.y > base.H)
     }
 }
 
@@ -30,56 +25,58 @@ task Meteor () {
     pin tex = sdl.image("imgs/meteor.gif") --> assert
     val ww,h = sdl.size(tex)
 
-    val y_sig = math.random([1,-1])
+    val y_sig = math.random [1, -1]
 
-    val vx = (1 + (math.random(0,(W//5)+1))) * math.random([1,-1])
-    val vy = (1 + (math.random(0,(H//5)+1))) * y_sig
+    val vx = (1 + (math.random(0,(base.W//5)+1))) * (math.random [1, -1])
+    val vy = (1 + (math.random(0,(base.H//5)+1))) * y_sig
 
-    val w = ww / METEOR_FRAMES
-    var dx = 0
-
+    val w = ww / 6                              ;; 6 frames
     val rect = [ x=x, y=y, w=w, h=h ] where {
-        x = math.random(0,W+1)
-        y = if y_sig==1 => 0 => H
+        x = math.random(0,base.W+1)
+        y = if y_sig==1 => 0 => base.H
     }
     set pub.rect = rect
 
-    par :any {
-        val dt = math.random(1, METEOR_AWAIT+1)
-        await (dt * 1ms)
-        par :any {
-            await Move_T(rect, [x=vx,y=vy])
+    spawn {
+        var dx = 0                              ;; the frame, from the distance
+        par {
+            loop on :draw {
+                sdl.part(tex, dx,0,w,h, rect.x,rect.y)
+            }
         } with {
-            await :collided
-            sdl.play(SND.meteor)
+            val v = ((vx->math.pow(2)) + (vy->math.pow(2))) --> math.pow(1/2)
+            var x = 0
+            loop us on :clock {
+                set x = x + ((v * us) / 1s)
+                set dx = (x % ww) - (x % w)
+            }
         }
+    }
+
+    val dt = math.random(1, 5000+1)
+    await (dt * 1ms)
+    par :any {
+        await Move_T(rect, [x=vx,y=vy])
     } with {
-        loop on :draw {
-            sdl.part(tex, dx,0,w,h, rect.x,rect.y)
-        }
-    } with {
-        val v = ((vx->math.pow(2)) + (vy->math.pow(2))) --> math.pow(1/2)
-        var x = 0
-        loop us on :clock {
-            set x = x + ((v * us) / 1s)
-            set dx = (x % ww) - (x % w)
-        }
+        await :collided
+        sdl.play(base.SND.meteor)
     }
 }
 
 task Shot (V, pos, vy) {
     tag(pub, V.tag)                             ;; the tag of its ship
-    sdl.play(SND.shot)
+    sdl.play(base.SND.shot)
     val rect = [ x=pos.x+((V.x*SHOT_DIM.w)/2), y=(pos.y-(SHOT_DIM.h/2)), w=SHOT_DIM.w, h=SHOT_DIM.h ]
     set pub.rect = rect
+    spawn {
+        loop on :draw {
+            sdl.fill(0xFFFF88FF, rect.x,rect.y,rect.w,rect.h)
+        }
+    }
     par :any {
         await :collided
     } with {
-        await Move_T(rect, [x=(W/3)*V.x, y=vy])
-    } with {
-        loop on :draw {
-            sdl.fill(SHOT_COLOR, rect.x,rect.y,rect.w,rect.h)
-        }
+        await Move_T(rect, [x=(base.W/3)*V.x, y=vy])
     }
 }
 
@@ -87,9 +84,9 @@ task Shot (V, pos, vy) {
 task Ship (V, shots) {
     pin tex = sdl.image(V.img) --> assert
     val w,h = sdl.size(tex)
-    val vel = [x=0,y=0]
-    val acc = [x=0,y=0]
-    val dy = h / SHIP_FRAMES
+    pin vel = [x=0,y=0]
+    pin acc = [x=0,y=0]
+    val dy = h / 4                              ;; 4 frames
     val rect = [ x=V.pos.x-(w/2), y=V.pos.y-(dy/2), w=w, h=dy ]
     set pub.rect = rect
     var frame = 0                               ;; the image of the key held
@@ -97,7 +94,7 @@ task Ship (V, shots) {
     ;; a key of a move: its press, then its release
     val task Key (k, ax, ay) {
         loop {
-            await :key.dn [key=V.ctl.move@k]
+            await :key.dn &[key=V.ctl.move@k]
             set frame = V.ctl.frame@k
             set acc.x = acc.x + ax
             set acc.y = acc.y + ay
@@ -106,22 +103,22 @@ task Ship (V, shots) {
                 set acc.x = acc.x - ax
                 set acc.y = acc.y - ay
             }
-            await :key.up [key=V.ctl.move@k]
+            await :key.up &[key=V.ctl.move@k]
         }
     }
     spawn {
         loop {                                  ;; the keys start again at a pause
-            spawn Key(:l, -W/SHIP_ACC_DIV, 0)
-            spawn Key(:r,  W/SHIP_ACC_DIV, 0)
-            spawn Key(:u,  0, -H/SHIP_ACC_DIV)
-            spawn Key(:d,  0,  H/SHIP_ACC_DIV)
-            await :mute [true]
+            spawn Key(:l, -base.W/SHIP_ACC_DIV, 0)
+            spawn Key(:r,  base.W/SHIP_ACC_DIV, 0)
+            spawn Key(:u,  0, -base.H/SHIP_ACC_DIV)
+            spawn Key(:d,  0,  base.H/SHIP_ACC_DIV)
+            await :mute &[true]
         }
     }
 
     watching :collided {
         par {
-            loop on :key.dn [key=V.ctl.shot] {
+            loop on :key.dn &[key=V.ctl.shot] {
                 spawn @shots Shot(V.shot, [x=rect.x+(rect.w/2),y=rect.y+(rect.h/2)], vel.y)
             }
         } with {
@@ -137,7 +134,7 @@ task Ship (V, shots) {
                 val x = rect.x + (vel.x*dt)
                 val y = rect.y + (vel.y*dt)
                 set rect.x = math.clamp(x, V.lim.x1, V.lim.x2-w)
-                set rect.y = math.clamp(y, 0, H-dy)
+                set rect.y = math.clamp(y, 0, base.H-dy)
             }
         }
     }

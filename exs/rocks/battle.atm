@@ -6,7 +6,7 @@ val ts   = import "ts.atm"     ;; tasks of ships, shots, meteors
 
 ;; Left/Right ship constant parameters
 
-val V = [
+pin V = [
     l = [                           ;; left ship
         pos = base.PP(10, 50),      ;; x,y initial position
         ctl = [                     ;; key controls
@@ -77,7 +77,7 @@ task Battle () {
     ;;;
     spawn {
         loop on :clock {
-            val objs = [ships.L, ships.R] ++ shots.L ++ shots.R ++ meteors
+            pin objs = [ships.L, ships.R] ++ shots.L ++ shots.R ++ meteors
             loop _,t1 in objs {
                 loop _,t2 in objs {
                     if (tag(t1) != tag(t2)) && base.rect_vs_rect(t1.rect, t2.rect) {
