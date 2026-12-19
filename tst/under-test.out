@@ -1,5 +1,5 @@
 :testing	true
-:sound	:native	-1	:native
+:sound	:native.resource	-1	:native.resource
 :key	true	false
 :mouse	3	2
 :key	false

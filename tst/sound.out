@@ -1,7 +1,7 @@
-:native
+:native.resource
 nil
 true	true
 false	invalid sound : expected sound : got nil
-:native
+:native.resource
 nil
 :ok

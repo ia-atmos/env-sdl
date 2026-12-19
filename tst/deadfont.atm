@@ -15,7 +15,7 @@ spawn {
     val f = g.t.font
     print(:live, sdl.text_size(f, "ab") > 0)
     await :go
-    print(:dead, f ?? :dead)
+    print(:dead, f ?? ::dead::)
     print(catch true { sdl.text_size(f, "ab") })
     print(catch true { sdl.text(f, "ab", 0, 0, 0xFFFFFFFF) })
 }

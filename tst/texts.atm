@@ -44,7 +44,7 @@ spawn {
     val s = g.t.name        ;; bytes that the task owns
     print(:live, sdl.key(s))
     await :go
-    print(:dead, s ?? :dead.bytes)
+    print(:dead, s ?? ::dead::)
     all(s)
 }
 do {
