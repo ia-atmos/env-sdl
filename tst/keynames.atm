@@ -5,13 +5,13 @@
 ;; either 1. (The test mode has NumLock on.)
 ;; env: SDL_ATM_FRAMES=3:16 SDL_ATM_KEYS="2:dn:-,2:dn:Keypad Enter,2:dn:Keypad 1,2:dn:Page.Up,2:dn:A,2:dn:Space,2:dn:F5,2:dn:Lock.Caps"
 
-sdl.window [title="keynames", width=8, height=4]
+sdl.window &[title="keynames", width=8, height=4]
 spawn {
     loop e on :key.dn {
         print(:dn, e.char, e.key, e.keypad, e.raw)
     }
 }
-await :frame -> filter \{ it.n == 3 }
+await :frame &[n=3]
 print(:key, sdl.key('-'), sdl.key(:Enter), sdl.key('\n'), sdl.key('1'), sdl.key(:Page.Up), sdl.key(:Page), sdl.key('a'), sdl.key(:Function.5))
 sdl.test.key("Keypad 1", false)
 sdl.test.key('1', true)

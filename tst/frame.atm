@@ -2,7 +2,7 @@
 ;; time, and then `:draw`.
 ;; env: SDL_ATM_FRAMES=3:20 SDL_ATM_KEYS=2:dn:a
 
-sdl.window [title="frame", width=20, height=20]
+sdl.window &[title="frame", width=20, height=20]
 
 spawn {
     loop e on :key.dn {
@@ -21,7 +21,7 @@ spawn {
 }
 spawn {
     loop on :draw {
-        print(:draw)
+        print :draw
     }
 }
 await false

@@ -4,7 +4,7 @@
 ;; flags: --test
 
 test {
-    sdl.window [title="under-test", width=8, height=4]
+    sdl.window &[title="under-test", width=8, height=4]
     print(:testing, sdl.testing())
 
     pin snd = sdl.sound("../exs/rocks/snds/shot.wav")
@@ -26,5 +26,5 @@ test {
     sdl.test.clear()
     emit :draw
     sdl.test.shot("out/under-test-1.png")
-    print(:ok)
+    print :ok
 }

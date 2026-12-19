@@ -3,7 +3,7 @@
 ;; right).
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/noclear-2.png
 
-sdl.window [title="noclear", width=8, height=2, clear=false]
+sdl.window &[title="noclear", width=8, height=2, clear=false]
 
 loop e on :draw {
     if sdl.frame() == 1 {

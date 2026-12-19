@@ -2,7 +2,7 @@
 ;; frame is not late: the sleep wakes for it, and its time passes before
 ;; the frame (frames of 1/10 s, a timer of 5 ms set in `:draw`).
 
-sdl.window [title="timer", width=8, height=4, fps=10]
+sdl.window &[title="timer", width=8, height=4, fps=10]
 await :draw
 val n = sdl.frame()
 await 5ms

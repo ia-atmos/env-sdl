@@ -2,7 +2,7 @@
 ;; blitted with alpha in the software path.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/keep-2.png
 
-sdl.window [title="keep", width=4, height=2, software=true]
+sdl.window &[title="keep", width=4, height=2, software=true]
 
 pin cvt = sdl.image("res/alpha.png")
 pin kept = sdl.image("res/alpha.png", [keep=true])

@@ -2,7 +2,7 @@
 ;; exists is a value that plays nothing, and so is a music.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_MUTE=1
 
-sdl.window [title="mute", width=20, height=20]
+sdl.window &[title="mute", width=20, height=20]
 
 pin shot = sdl.sound("../exs/rocks/snds/shot.wav")
 print(type(shot))
@@ -14,4 +14,4 @@ sdl.music_play(mus)
 sdl.music_stop()
 sdl.volume(0, 0)
 await :draw
-print(:ok)
+print :ok

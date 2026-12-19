@@ -3,7 +3,7 @@
 ;; SDL_ttf.
 ;; env: SDL_ATM_FRAMES=1:16
 
-sdl.window [title="deadfont", width=8, height=4]
+sdl.window &[title="deadfont", width=8, height=4]
 
 task T () {
     set pub.font = sdl.font("res/tiny.ttf", 8)

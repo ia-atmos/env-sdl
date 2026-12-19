@@ -3,7 +3,7 @@
 ;; key by its tag or as SDL does.
 ;; env: SDL_ATM_FRAMES=5:16 SDL_ATM_KEYS="2:dn:A,2:dn:Shift.Left,3:up:A,4:up:Left Shift"
 
-sdl.window [title="key", width=20, height=20]
+sdl.window &[title="key", width=20, height=20]
 
 loop e on :frame {
     print(e.n, sdl.key('a'), sdl.key(:Shift.Left), sdl.key("Left Shift"), sdl.key(:Shift), sdl.key(:Shift.Right))

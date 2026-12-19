@@ -2,7 +2,7 @@
 ;; alpha, and the blend modes add and none.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/drawex-2.png
 
-sdl.window [title="drawex", width=40, height=8]
+sdl.window &[title="drawex", width=40, height=8]
 
 pin ell = sdl.image("res/ell.png")
 

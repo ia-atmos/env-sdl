@@ -5,7 +5,7 @@
 ;; pushed event is not scaled by SDL, so the trace shows the renderer.
 ;; env: SDL_ATM_FRAMES=3:16
 
-sdl.window [title="softdoor", width=16, height=8, logical=[8,4], software=true]
+sdl.window &[title="softdoor", width=16, height=8, logical=[8,4], software=true]
 
 pin img = sdl.image("res/quad.png")
 pin kept = sdl.image("res/quad.png", [keep=true])

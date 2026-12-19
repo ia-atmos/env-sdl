@@ -2,7 +2,7 @@
 ;; screenshot is of the whole window, with the bars where SDL puts them.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/letterbox-2.png
 
-sdl.window [title="letterbox", width=16, height=8, logical=[8,8]]
+sdl.window &[title="letterbox", width=16, height=8, logical=[8,8]]
 loop on :draw {
     sdl.fill(0xFF0000FF, 0, 0, 8, 8)
     sdl.fill(0x00FF00FF, 0, 0, 2, 2)

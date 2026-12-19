@@ -1,7 +1,7 @@
 ;; Scripted keys, in the order of the frames: a char ("a"), or a tag.
 ;; env: SDL_ATM_FRAMES=6:16 SDL_ATM_KEYS=2:dn:a,2:dn:Arrow.Left,3:up:a,5:up:Arrow.Left
 
-sdl.window [title="keys", width=20, height=20]
+sdl.window &[title="keys", width=20, height=20]
 
 var frame = 1
 spawn {
@@ -19,6 +19,6 @@ spawn {
         print(frame, :up, e.char, e.key)
     }
 }
-await :key.dn [key=:Arrow.Left]
+await :key.dn &[key=:Arrow.Left]
 print(frame, :left)
 await false

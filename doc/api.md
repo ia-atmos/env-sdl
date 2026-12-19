@@ -47,7 +47,7 @@ sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer
 A program:
 
 ```
-sdl.window [title="Hello", width=320, height=240]
+sdl.window &[title="Hello", width=320, height=240]
 spawn {
     loop on :draw {
         sdl.fill(0xFF0000FF, 110, 70, 100, 100)
@@ -179,7 +179,7 @@ The events:
 loop e on :key.dn {
     print(e.char, e.key, e.keypad)  ;; 49, nil, true (the keypad's 1)
 }
-await :mouse.button.dn [button=:right]
+await :mouse.button.dn &[button=:right]
 ```
 
 ## The window
@@ -366,7 +366,7 @@ For what a test cannot `emit`, `sdl.test`:
 
 ```
 test {
-    sdl.window [title="t", width=8, height=4]
+    sdl.window &[title="t", width=8, height=4]
     sdl.test.clear()
     emit(:draw)
     sdl.test.shot("out.png")

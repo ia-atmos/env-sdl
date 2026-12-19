@@ -4,7 +4,7 @@
 
 val drawmod = import "res/drawmod.atm"
 
-sdl.window [title="import", width=8, height=4]
+sdl.window &[title="import", width=8, height=4]
 pin img = sdl.image("res/quad.png")
 
 loop on :draw {

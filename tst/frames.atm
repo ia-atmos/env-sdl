@@ -2,10 +2,10 @@
 ;; is aborted, and its `defer` executes.
 ;; env: SDL_ATM_FRAMES=4:16
 
-sdl.window [title="frames", width=20, height=20]
+sdl.window &[title="frames", width=20, height=20]
 
 defer {
-    print(:end)
+    print :end
 }
 var n = 0
 loop on :draw {

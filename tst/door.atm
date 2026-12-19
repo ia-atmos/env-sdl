@@ -19,7 +19,7 @@ static AVal door_image (void) {
 }
 ```
 
-sdl.window [title="door", width=8, height=4]
+sdl.window &[title="door", width=8, height=4]
 `sdl_on_flush(door_flush);`
 
 print(`:boolean sdl_win() != NULL`, `:boolean sdl_ren() != NULL`, `:boolean sdl_scr() == NULL`)

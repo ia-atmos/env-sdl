@@ -4,7 +4,7 @@
 ;; flags: --test
 
 test {
-    sdl.window [title="test-frame", width=8, height=4, fps=50]
+    sdl.window &[title="test-frame", width=8, height=4, fps=50]
     spawn {
         loop e on :frame {
             print(:frame, e.n, e.us)
@@ -22,5 +22,5 @@ test {
     }
     sdl.test.frame()
     sdl.test.frame()
-    print(:ok)
+    print :ok
 }

@@ -25,7 +25,7 @@ func all (v) {
     try(\{ sdl.test.shot(v) })
 }
 
-sdl.window [title="texts", width=8, height=4]
+sdl.window &[title="texts", width=8, height=4]
 try(\{ sdl.key("Nope") })
 
 val h = "xLeft"

@@ -2,7 +2,7 @@
 ;; grab and the cursor change.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/display-2.png
 
-sdl.window [title="display", width=8, height=4]
+sdl.window &[title="display", width=8, height=4]
 sdl.display(true, 100, 100, true, false)
 sdl.display(false, 100, 100, false, true)
 

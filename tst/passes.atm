@@ -8,14 +8,14 @@ static void passes_flush (int render) {
 }
 ```
 
-sdl.window [title="passes", width=8, height=4, passes=[:draw, :overlay]]
+sdl.window &[title="passes", width=8, height=4, passes=[:draw, :overlay]]
 `sdl_on_flush(passes_flush);`
 
 spawn {
     loop on :overlay {
-        print(:overlay)
+        print :overlay
     }
 }
 loop on :draw {
-    print(:draw)
+    print :draw
 }

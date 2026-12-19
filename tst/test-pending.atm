@@ -4,9 +4,9 @@
 ;; flags: --test
 
 test {
-    sdl.window [title="test-pending", width=8, height=4]
-    print(:test)
+    sdl.window &[title="test-pending", width=8, height=4]
+    print :test
 }
-print(:main)
+print :main
 await :key.dn
-print(:never)
+print :never

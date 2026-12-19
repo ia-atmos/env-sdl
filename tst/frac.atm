@@ -2,7 +2,7 @@
 ;; functions); a fill at 1.6 is not the one at 1.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/frac-2.png
 
-sdl.window [title="frac", width=8, height=4, logical=[4,2]]
+sdl.window &[title="frac", width=8, height=4, logical=[4,2]]
 loop on :draw {
     sdl.fill(0xFF0000FF, 0.5, 0, 1, 1)
     sdl.fill(0x00FF00FF, 2, 1.5, 1.5, 0.5)

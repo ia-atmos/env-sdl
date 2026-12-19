@@ -2,7 +2,7 @@
 ;; id, id 0 skipped, the tiles out of the screen skipped (the last row).
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/tiles-2.png
 
-sdl.window [title="tiles", width=8, height=4]
+sdl.window &[title="tiles", width=8, height=4]
 pin img = sdl.image("res/quad.png")
 val frames = [nil, [0,0,4,2], [4,0,4,2], [0,2,4,2], [4,2,4,2]]
 val map = [1, 0, 4, 2, 3, 1, 9, 9]     ;; 2 per row; rows 3 and 4 are off

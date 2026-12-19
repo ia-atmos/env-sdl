@@ -1,7 +1,7 @@
 ;; A text with a color, aligned left, centered, and right; its size.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/text-2.png
 
-sdl.window [title="text", width=80, height=40]
+sdl.window &[title="text", width=80, height=40]
 
 pin fnt = sdl.font("res/tiny.ttf", 10)
 print(type(fnt))

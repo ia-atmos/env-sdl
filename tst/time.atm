@@ -2,7 +2,7 @@
 ;; mode: 10 frames of 100ms are 1s.
 ;; env: SDL_ATM_FRAMES=12:100
 
-sdl.window [title="time", width=20, height=20]
+sdl.window &[title="time", width=20, height=20]
 
 var frames = 0
 spawn {

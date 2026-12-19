@@ -2,7 +2,7 @@
 ;; missing file; music, the same music, another, stop; the volumes.
 ;; env: SDL_ATM_FRAMES=3:16
 
-sdl.window [title="sound", width=20, height=20]
+sdl.window &[title="sound", width=20, height=20]
 
 pin shot = sdl.sound("../exs/rocks/snds/shot.wav")
 print(type(shot))
@@ -21,4 +21,4 @@ sdl.music_stop(100)
 sdl.music_stop()
 sdl.music_play(start)
 await :draw
-print(:ok)
+print :ok

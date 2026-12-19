@@ -2,7 +2,7 @@
 ;; :linear, for the window and for each image.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/filter-2.png
 
-sdl.window [title="filter", width=16, height=8, filter=:linear]
+sdl.window &[title="filter", width=16, height=8, filter=:linear]
 pin lin = sdl.image("res/quad.png")                     ;; of the window
 pin near = sdl.image("res/quad.png", [filter=:nearest])
 loop on :draw {

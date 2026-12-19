@@ -3,7 +3,7 @@
 ;; the trace only shows that it is a number.)
 ;; env: SDL_ATM_FRAMES=3:16
 
-sdl.window [title="music", width=20, height=20]
+sdl.window &[title="music", width=20, height=20]
 
 print(sdl.music_pos())
 pin mus = sdl.music("../exs/rocks/snds/start.wav") --> assert

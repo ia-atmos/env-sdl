@@ -5,7 +5,7 @@
 ;; rest, so this trace is of the default unit.
 ;; env: SDL_ATM_FRAMES=9:15
 
-sdl.window [title="clock", width=20, height=20]
+sdl.window &[title="clock", width=20, height=20]
 
 spawn {
     loop us on :clock {

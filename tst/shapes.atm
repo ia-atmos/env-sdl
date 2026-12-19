@@ -1,7 +1,7 @@
 ;; Outlines, lines, and a fill with alpha over another.
 ;; env: SDL_ATM_FRAMES=2:16 SDL_ATM_SHOT=2:out/shapes-2.png
 
-sdl.window [title="shapes", width=16, height=8]
+sdl.window &[title="shapes", width=16, height=8]
 
 loop on :draw {
     sdl.rect(0xFF0000FF, 0, 0, 8, 8)

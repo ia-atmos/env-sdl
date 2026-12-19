@@ -30,7 +30,7 @@ the program, and the libraries that `env.cfg` names. A program is only
 its own code.
 
 ```
-sdl.window [title="Hello", width=320, height=240]
+sdl.window &[title="Hello", width=320, height=240]
 spawn {
     loop on :draw {
         sdl.fill(0xFF0000FF, 110, 70, 100, 100)
