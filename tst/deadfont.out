@@ -1,4 +1,4 @@
 :live	true
-:dead	true
-false	invalid font : expected font : got dead native
-false	invalid font : expected font : got dead native
+:void	true
+false	invalid font : expected font : got void native
+false	invalid font : expected font : got void native

@@ -77,7 +77,7 @@ wrong is an error at the call, never a silent default:
 
 - a required argument that is missing (`nil`), or a number of another
   type: `invalid argument 'x' : expected number : got nil`;
-- an image, a font, a sound, or a music that is not one, or that is dead (its
+- an image, a font, a sound, or a music that is not one, or that is void (its
   block ended): `invalid image : expected image : got nil`;
 - a path, a text, or a title that is not a string (`bytes`); a key that
   is not a tag (or a string) or that SDL does not know; a pass that is
@@ -96,7 +96,7 @@ sdl.key(:Abc)           ;; invalid key : unknown key : :Abc
 sdl.draw(img, nil, 0)   ;; invalid argument 'x' : expected number : got nil
 ```
 
-A slice of bytes (`s@(1, #)`) or dead bytes have no text for C: as a
+A slice of bytes (`s@(1, #)`) or void bytes have no text for C: as a
 name, a path, a text, or a title, they are an error of the runtime
 (`invalid text : expected bytes : got slice.bytes`); a copy
 (`data.copy(s@(1, #))`) is bytes. Colors are numbers `0xRRGGBBAA`.
