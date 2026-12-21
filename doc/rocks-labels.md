@@ -37,10 +37,10 @@ task Ship (V, shots) {
     var frame = 0                       ;; the image of the key held (data)
     val task Key (k, ax, ay) {
         loop {
-            await :key.dn &[key=V.ctl.move@k]
+            await :key.dn &[key=V.ctl.move[k]]
             ...                         ;; frame, acc
             defer { ... }               ;; frame = 0, acc back
-            await :key.up &[key=V.ctl.move@k]
+            await :key.up &[key=V.ctl.move[k]]
         }
     }
     spawn {

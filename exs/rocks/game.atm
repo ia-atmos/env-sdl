@@ -8,11 +8,11 @@ val battle = import "battle.atm"  ;; actual battle gameplay
 ;; START HERE
 
 task Game (seed) {
-    sdl.window [
+    sdl.window([
         title  = "The Battle of Ships",
         width  = base.W,
         height = base.H,
-    ]
+    ])
     math.randomseed(to.number(seed) || os.time())
 
     spawn {    ;; BACKGROUND
@@ -103,7 +103,7 @@ task Game (seed) {
         ;;  * awaits 1s before next battle
         val winner = await b
         if winner {
-            set points@winner += 1
+            set points[winner] += 1
         }
         await 1s
 

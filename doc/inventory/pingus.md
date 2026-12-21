@@ -452,7 +452,7 @@ Changed:
 |--------|---------------|--------------|
 | C location | inline in the `:prelude` literal | separate header `engine/pingus.h`, needs `-I` |
 | Table name | `sdl` | `pg` |
-| Window | created by the program, `sdl.window [title,width,height]` (`lib:79`); default 640x480 | created in `main` before `atm_main`, fixed `"Pingus"` 800x600 |
+| Window | created by the program, `sdl.window <- [title,width,height]` (`lib:79`); default 640x480 | created in `main` before `atm_main`, fixed `"Pingus"` 800x600 |
 | Images | `sdl.image(path)` -> native `sdl.texture` box with finalizer, or nil (`lib:93`); texture only | integer index, -1 on failure; cached by key; surface + lazy texture; crop and 8 modifiers at load |
 | Drawing an image | `sdl.copy(tex, crop, rect)` with rectangle tables `[x,y,w,h]` | `pg.draw/part/scale` with scalar arguments, optional alpha |
 | Color | state: `sdl.color(0xRRGGBB)`, opaque (`lib:121`) | per call: `0xRRGGBBAA`, alpha blended |

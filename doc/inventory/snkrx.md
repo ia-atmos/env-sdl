@@ -614,7 +614,7 @@ canvases of another size.
 | Aspect | `lib/sdl.atm` | SNKRX layer |
 |--------|---------------|-------------|
 | Structure | one `.atm`, C in the prelude | `eng.h` included by the prelude of `eng.atm`; needs `-I` of the root |
-| Window | created by the program: `sdl.window [title,width,height]` | created by `main` before the main chunk; fixed title and size, `SNX_SCALE` |
+| Window | created by the program: `sdl.window <- [title,width,height]` | created by `main` before the main chunk; fixed title and size, `SNX_SCALE` |
 | Event tags | `:sdl.key.dn`, `:sdl.key.up`, `:sdl.quit`, `:sdl.draw` | `:key.dn`, `:key.up`, `:quit`, `:draw`, plus `:mouse.mv/dn/up`, `:tick`, `:overlay` |
 | Event values | bare tag when there is no payload | always a tagged table |
 | Mouse | none | events and `eng.mouse()` |

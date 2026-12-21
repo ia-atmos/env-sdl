@@ -25,9 +25,9 @@ task Meteor () {
     pin tex = sdl.image("imgs/meteor.gif") --> assert
     val ww,h = sdl.size(tex)
 
-    val y_sig = math.random [1, -1]
+    val y_sig = math.random([1, -1])
 
-    val vx = (1 + (math.random(0,(base.W//5)+1))) * (math.random [1, -1])
+    val vx = (1 + (math.random(0,(base.W//5)+1))) * (math.random([1, -1]))
     val vy = (1 + (math.random(0,(base.H//5)+1))) * y_sig
 
     val w = ww / 6                              ;; 6 frames
@@ -94,8 +94,8 @@ task Ship (V, shots) {
     ;; a key of a move: its press, then its release
     val task Key (k, ax, ay) {
         loop {
-            await :key.dn &[key=V.ctl.move@k]
-            set frame = V.ctl.frame@k
+            await :key.dn &[key=V.ctl.move[k]]
+            set frame = V.ctl.frame[k]
             set acc.x = acc.x + ax
             set acc.y = acc.y + ay
             defer {
@@ -103,7 +103,7 @@ task Ship (V, shots) {
                 set acc.x = acc.x - ax
                 set acc.y = acc.y - ay
             }
-            await :key.up &[key=V.ctl.move@k]
+            await :key.up &[key=V.ctl.move[k]]
         }
     }
     spawn {

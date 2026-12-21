@@ -25,8 +25,8 @@ the common part well, and not to absorb the model of each game.
 ## 2. The window
 
 ```
-sdl.window [title=, width=, height=, logical=[w,h], fps=, software=]
-sdl.display [fullscreen=, width=, height=, grab=, cursor=]
+sdl.window([title=, width=, height=, logical=[w,h], fps=, software=])
+sdl.display([fullscreen=, width=, height=, grab=, cursor=])
 ```
 
 - **From the program, as `sdl.atm` today.** The three games create
@@ -250,7 +250,7 @@ sections above where the answers of the games
   are not whole milliseconds.
 - `:key.dn [key, code]`: `code` is the name of the scancode, which
   Flare binds by.
-- `sdl.window [fixed=true]` and `SDL_ATM_FRAMES=n` with no `ms`: the
+- `sdl.window([fixed=true])` and `SDL_ATM_FRAMES=n` with no `ms`: the
   n-th frame ends at n*1000000/fps us, so that fps frames are exactly
   1 s (SNKRX).
 - `sdl.clock(f)` carries the remainder to the next frame; `:frame`
@@ -259,7 +259,7 @@ sections above where the answers of the games
   drawing: SNKRX sets the factor of the clock during `:frame`, for the
   time of the same frame. No time comes between `:frame` and `:draw`
   that Flare awaits (it awaits no clock).
-- `sdl.window [passes=[:draw, :overlay]]`: the second pass of SNKRX.
+- `sdl.window([passes=[:draw, :overlay]])`: the second pass of SNKRX.
 - `sdl_on_flush(f)`: `f(render)` after the passes, before the
   screenshot; `render` is 0 in a frame of the test mode with no
   screenshot, unless `SDL_ATM_RENDER` (SNKRX).

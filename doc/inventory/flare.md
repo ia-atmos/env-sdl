@@ -189,7 +189,7 @@ Functions with two results evaluate the C function once per result
 ## 3. Events
 
 Every event is a tagged table built by `fl_emit` (`flare.h:440`);
-the payload is positional (`e@0`, `e@1`, `e@2`), not named. The tags
+the payload is positional (`e[0]`, `e[1]`, `e[2]`), not named. The tags
 have no prefix. Order within one frame is the order of the table.
 
 | Tag | Payload | When | Awaited by the game | Awaited by tests |
@@ -352,7 +352,7 @@ mouse events.
 | text | none | a surface per `fl.text` call, rendered and freed in the call | no cache of rendered texts | in the call |
 
 - No native values (`a_nat`), no finalizers, no `pin`: a handle is
-  a plain number that the game stores in tables (`font.styles@id`,
+  a plain number that the game stores in tables (`font.styles[id]`,
   `hero.steps`, the frames of `anim`), and passes back to C as an
   `int` inside tile and renderable structs (`FlTile.img`,
   `FlRen.img`).
@@ -420,7 +420,7 @@ mouse events.
 
 | Topic | `lib/sdl.atm` | Flare |
 |-------|---------------|-------|
-| Window | created by the program: `sdl.window [title,width,height]` | created in `main` before the program, fixed 1280x720 |
+| Window | created by the program: `sdl.window <- [title,width,height]` | created in `main` before the program, fixed 1280x720 |
 | Draw target | the `SDL_Renderer` directly | a software surface, copied to a texture and scaled |
 | Logical size | none (window pixels) | 1706x960 render, mouse scaled |
 | Images | `SDL_Texture` as a native value with a finalizer (`a_nat`, kind `sdl.texture`); no cache | `SDL_Surface` behind an index; cache by path; never freed; two pixel formats |
