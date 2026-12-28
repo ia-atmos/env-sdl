@@ -13,5 +13,5 @@
 ;;
 ;; The game is in `game.atm`, as a task, which `test-pause.atm` also runs.
 
-val game = import "game.atm"
-await game.Game(...)
+val Game = import task "game.atm"
+await Game(...)
