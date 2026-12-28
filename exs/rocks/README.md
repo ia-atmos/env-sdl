@@ -30,16 +30,18 @@ atmos main
   argument.
 - `game.atm`: the game as a task: window, background, points, and the
   main loop.
-- `battle.atm`: a battle, with the pools of ships, shots, and meteors,
-  and the collisions.
+- `battle.atm`: a battle, with the ships and the pools of shots and
+  meteors.
+- `collisions.atm`: the task that emits the collisions of two sides.
 - `ts.atm`: the tasks for ships, shots, and meteors.
 - `base.atm`: what the others share: the size, two helpers, the font,
   and the sounds.
 - `test-pause.atm`: a test of the pause, which also runs `game.atm`.
 - `test-collisions.atm`: a test of `collisions.atm`.
 
-Each file but `main.atm` is a module: `val ts = import "ts.atm"`, then
-`ts.Ship`.
+`game.atm` and `collisions.atm` are tasks: `val Game = import task
+"game.atm"`, then `await Game(seed)`. The others but `main.atm` and the
+tests are modules: `val ts = import "ts.atm"`, then `ts.Ship`.
 - `../../env.atm`: the SDL environment.
 
 The images and sounds have their own authors: see `imgs/CREDITS` and
