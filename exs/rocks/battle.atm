@@ -37,8 +37,7 @@ pin V = [
 ;;  - Meteors live in an unbounded pool of tasks and are spawned periodically.
 ;;  - Ships are two named tasks, tagged :L and :R.
 ;;  - Shots also live in pools, but one for each ship with only 3 slots.
-;; Pools control the lifecycle of tasks by releasing them from memory
-;; automatically on termination.
+;; The pools end with the battle, and their tasks with them.
 ;;;
 
 task Battle () {
