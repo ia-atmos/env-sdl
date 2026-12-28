@@ -36,6 +36,7 @@ atmos main
 - `base.atm`: what the others share: the size, two helpers, the font,
   and the sounds.
 - `test-pause.atm`: a test of the pause, which also runs `game.atm`.
+- `test-collisions.atm`: a test of `collisions.atm`.
 
 Each file but `main.atm` is a module: `val ts = import "ts.atm"`, then
 `ts.Ship`.

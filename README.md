@@ -18,7 +18,7 @@ images, the text, the sound, and the time, with a test mode with no screen.
 
 ```
 sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev
-git clone https://github.com/ia-atmos/lang     # main 362e041a
+git clone https://github.com/ia-atmos/lang     # branch pin-pool 9263598b
 make -C lang
 cd exs/rocks/
 ../../lang/atmos main

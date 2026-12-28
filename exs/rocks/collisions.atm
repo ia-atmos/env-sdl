@@ -1,0 +1,26 @@
+;; The collisions between two sides, as a task: `Collisions(as, bs)` emits
+;; `:collided` at two tasks whose `rect` overlap, at each `:clock`, one of
+;; each side. A side is a list of groups, and a group is a pool or a list of
+;; tasks. A task that ends does not collide any more, not even in the same
+;; instant.
+
+import iter
+val base = import "base.atm"
+
+val as, bs = ...
+
+loop on :clock {
+    loop _,ga in as {
+        loop _,gb in bs {
+            loop a in iter.v(ga) {
+                loop b in iter.v(gb) {
+                    until a ?? ::done::
+                    if (b !? ::done::) && base.rect_vs_rect(a.rect, b.rect) {
+                        emit @a :collided
+                        emit @b :collided
+                    }
+                }
+            }
+        }
+    }
+}
