@@ -3,6 +3,7 @@
 import math
 val base = import "base.atm"
 val ts   = import "ts.atm"     ;; tasks of ships, shots, meteors
+val Collisions = import task "collisions.atm"
 
 ;; Left/Right ship constant parameters
 
@@ -65,29 +66,13 @@ task Battle () {
         }
     }
 
-    ;; COLLISIONS
+    ;; COLLISIONS: a side against the other, and both against the meteors
     ;;;
-    ;; Checks collisions between objects:
-    ;;  1. Collects all references to ships, shots, and meteors.
-    ;;  2. Checks all pairs of colliding objects of different tags (a
-    ;;     ship and its shots are of one tag, the meteors of another).
-    ;;  3. Signals colliding objects.
     ;; A ship collision will eventually terminate the ship, also
     ;; terminating the current battle.
     ;;;
-    spawn {
-        loop on :clock {
-            pin objs = [ships.L, ships.R] ++ shots.L ++ shots.R ++ meteors
-            loop _,t1 in objs {
-                loop _,t2 in objs {
-                    if (tag(t1) != tag(t2)) && base.rect_vs_rect(t1.rect, t2.rect) {
-                        emit @t1 :collided ;; will terminate t1
-                        emit @t2 :collided ;; will terminate t2
-                    }
-                }
-            }
-        }
-    }
+    spawn Collisions([[ships.L], shots.L], [[ships.R], shots.R])
+    spawn Collisions([[ships.L, ships.R], shots.L, shots.R], [meteors])
 
     ;; waits a dead ship: the other one wins, none on a tie
     await <ships.L || ships.R>

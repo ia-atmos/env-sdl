@@ -75,7 +75,8 @@ end (`watching :any ships`), and the ship returned its own tag.
 
 The kind of each task is the tag of the task (PORTS.md section 7): the
 ships are spawned `:L` and `:R`, a shot takes the tag of its ship, the
-meteors are `:M`. Two objects collide when their tags differ.
+meteors are `:M`. The collisions are declared by side (`collisions.atm`):
+left against right, and both against the meteors.
 
 | From      | Event                       | To                         |
 |-----------|-----------------------------|----------------------------|
@@ -89,7 +90,8 @@ task Battle () {
     pin shots = [L=tasks(3), R=tasks(3)]
     pin ships = [L = spawn :L ts.Ship(...), R = spawn :R ts.Ship(...)]
     spawn { ... }                       ;; meteors, every period
-    spawn { loop on :clock { ... } }    ;; collisions: tag(t1) != tag(t2)
+    spawn Collisions(...)               ;; L against R
+    spawn Collisions(...)               ;; L and R against the meteors
     await <ships.L || ships.R>
     val l, r = (ships.L ?? ::done::, ships.R ?? ::done::)
     ifs { l && r => nil ; l => :R ; r => :L }

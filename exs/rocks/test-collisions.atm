@@ -1,0 +1,33 @@
+;; A test of the collisions of Rocks (`tst/run.sh rocks.collisions`): each
+;; pair of the two sides once per frame, no pair inside a side, and a task
+;; that ended does not collide again, not even in the same frame.
+;; env: SDL_ATM_FRAMES=10:16
+
+val Collisions = import task "collisions.atm"
+
+sdl.window &[title="collisions", width=8, height=4]
+
+;; ends after `n` collisions
+task Obj (id, x, n) {
+    set pub.rect = [x=x, y=0, w=10, h=10]
+    loop in n {
+        await :collided
+        print(id)
+    }
+}
+
+pin shots = tasks()
+pin rocks = tasks()
+pin ship  = spawn Obj(:ship, 0, 100)
+
+spawn @shots Obj(:shot, 50, 1)              ;; ends at the first rock
+spawn @rocks Obj(:rock.first,  50,  1)      ;; over the shot
+spawn @rocks Obj(:rock.second, 55,  1)      ;; over the first rock and the shot
+spawn @rocks Obj(:rock.far,    90,  1)
+spawn @rocks Obj(:rock.ship,   5,   1)      ;; over the ship
+
+spawn Collisions([[ship], shots], [rocks])
+await :clock
+await :clock
+await :clock
+print(#shots, #rocks)
